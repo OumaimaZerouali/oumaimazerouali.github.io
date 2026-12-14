@@ -2,8 +2,7 @@
 title: "MDC Logging: ik had geen idee wat ik deed (en dat was het punt)"
 date: 2026-07-30 10:00:00 +0100
 link: /nl/2026/07/30/mdc-logging/
-topic: Java
-extra_topic: Groei
+topics: [Java, Groei]
 image_path: "/assets/img/mdc-logging.png"
 aliases:
   - /2026/07/30/mdc-logging/

@@ -24,18 +24,18 @@ final class TestPosts {
 
     private static void writeJavaPosts(Path folder) throws IOException {
         for (int number = 1; number <= 8; number++) {
-            write(folder, number, "topic: Java", number == 1 ? "Kort bericht." : "Bericht nummer " + number + ".");
+            write(folder, number, "topics: [Java]", number == 1 ? "Kort bericht." : "Bericht nummer " + number + ".");
         }
     }
 
     private static void writeTeamPost(Path folder) throws IOException {
-        write(folder, 9, "topic: Werk\nextra_topic: Team\naliases:\n  - /2026/01/09/post-09/", "Over het team.");
+        write(folder, 9, "topics: [Werk, Team, Groei]\naliases:\n  - /2026/01/09/post-09/", "Over het team.");
     }
 
     private static void writeLongPost(Path folder) throws IOException {
         String words = (SUMMARY_WORD + " ").repeat(447);
         String code = "```java\n" + "int code = 1;\n".repeat(300) + "```";
-        write(folder, 10, "topic: JCast\nimage_path: \"/assets/img/zero-avatar.png\"",
+        write(folder, 10, "topics: [JCast]\nimage_path: \"/assets/img/zero-avatar.png\"",
                 words + "\n\n## Eerste\n\n" + code + "\n\n## Tweede\n\n## Derde\n");
     }
 
@@ -45,7 +45,7 @@ final class TestPosts {
                 title: "Post uit de toekomst"
                 date: 2099-01-01 10:00:00 +0100
                 link: /nl/2099/01/01/post-99/
-                topic: Leven
+                topics: [Leven]
                 ---
                 Nog niet.
                 """);

@@ -16,7 +16,7 @@
 
 ## Main Success Scenario
 
-1. Author writes a post with a title, date, topic and address.
+1. Author writes a post with a title, date, topics and address.
 2. Author submits the post to the repository.
 3. System checks the post and the addresses of the blog.
 4. System builds the blog.
@@ -55,7 +55,7 @@
 
 ### BR-001: Required Fields
 
-A post has a title, a date, a topic and an address. The topic and a second topic come from the list of UC-001 BR-001. A post that misses one or names an unknown topic is refused. So is a post whose address does not match its date or is already taken.
+A post has a title, a date, at least one topic and an address. Every topic comes from the list of UC-001 BR-001. A post that misses one of these or names an unknown topic is refused. So is a post whose address does not match its date or is already taken.
 
 ### BR-002: No Broken Links Or Addresses
 

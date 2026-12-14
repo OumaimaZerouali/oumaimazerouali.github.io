@@ -2,8 +2,7 @@
 title: "Niemand vertelt je wanneer je geen junior meer bent"
 date: 2026-08-10 10:00:00 +0100
 link: /nl/2026/08/10/when-do-you-stop-being-a-junior/
-topic: Werk
-extra_topic: Groei
+topics: [Werk, Groei]
 image_path: "/assets/img/junior.png"
 aliases:
   - /2026/08/10/when-do-you-stop-being-a-junior/

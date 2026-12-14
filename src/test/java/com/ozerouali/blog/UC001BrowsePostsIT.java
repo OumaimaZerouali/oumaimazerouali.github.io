@@ -86,6 +86,16 @@ class UC001BrowsePostsIT extends BrowserTest {
     }
 
     @Test
+    @UseCase(id = "UC-001", businessRules = "BR-001")
+    void givenPostWithThreeTopics_whenChooseTheThird_thenShowsThePost() {
+        visit("/");
+
+        filter("Groei").click();
+
+        assertThat(titles()).hasText(new String[]{"Post 09"});
+    }
+
+    @Test
     @UseCase(id = "UC-001", scenario = "A3")
     void givenChosenTopicAndPage_whenGoBack_thenKeepsBoth() {
         visit("/?onderwerp=Java&pagina=2");
@@ -104,7 +114,7 @@ class UC001BrowsePostsIT extends BrowserTest {
     void givenPublishedPosts_whenOpenHomePage_thenOffersTheirTopicsInAFixedOrder() {
         visit("/");
 
-        assertThat(page.locator("[data-filter]")).hasText(new String[]{"Alles", "Java", "Werk", "Team", "JCast"});
+        assertThat(page.locator("[data-filter]")).hasText(new String[]{"Alles", "Java", "Werk", "Groei", "Team", "JCast"});
     }
 
     @Test

@@ -2,7 +2,7 @@
 title: "Error 404: Motivatie Niet Gevonden. Wanneer Je Codebase Je Laat Laten Staan"
 date: 2025-08-01 12:00:00 +0100
 link: /nl/2025/08/01/error-404-motiviation-not-found/
-topic: Werk
+topics: [Werk]
 image_path: "/assets/img/error-motivation-not-found.png"
 aliases:
   - /2025/08/01/error-404-motiviation-not-found/

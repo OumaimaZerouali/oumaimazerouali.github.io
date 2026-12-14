@@ -2,8 +2,7 @@
 title: "Het Seizoen van Afscheid"
 date: 2025-06-24 10:30:00 +0100
 link: /nl/2025/06/24/saying-goodbye/
-topic: Werk
-extra_topic: Team
+topics: [Werk, Team]
 image_path: "/assets/img/saying-goodbye.png"
 aliases:
   - /2025/06/24/saying-goodbye/

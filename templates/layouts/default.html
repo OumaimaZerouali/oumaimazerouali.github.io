@@ -9,7 +9,7 @@
     <title>{#if page.data.containsKey('home')}{=site.title} - {=page.data.getString('tagline')}{#else}{=title} | {=site.title}{/if}</title>
     <meta name="description" content="{=description}">
     <link rel="canonical" href="{=page.url.absolute}">
-    <meta property="og:type" content="{#if page.data.containsKey('topic')}article{#else}website{/if}">
+    <meta property="og:type" content="{#if page.data.containsKey('topics')}article{#else}website{/if}">
     <meta property="og:title" content="{=title}">
     <meta property="og:description" content="{=description}">
     <meta property="og:url" content="{=page.url.absolute}">

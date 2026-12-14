@@ -6,8 +6,7 @@ The blog has no database. A post is a Markdown file in `content/blog/`; the topi
 
 ```mermaid
 erDiagram
-    TOPIC ||--o{ POST : "is the topic of"
-    TOPIC |o--o{ POST : "is the second topic of"
+    TOPIC }|--o{ POST : "is a topic of"
 ```
 
 ### POST
@@ -19,8 +18,7 @@ A text the author publishes on the blog.
 | link        | Address of the post                          | String    | -                | Primary Key                       |
 | title       | Title                                        | String    | -                | Not Null                          |
 | date        | Publication date                             | DateTime  | -                | Not Null                          |
-| topic       | Topic of the post                            | String    | -                | Not Null, Foreign Key (TOPIC.name) |
-| extra_topic | Second topic                                 | String    | -                | Optional, Foreign Key (TOPIC.name) |
+| topics      | Topics of the post, one or more              | String    | -                | Not Null, Foreign Key (TOPIC.name) |
 | image_path  | Image shown when the post is shared          | String    | -                | Optional                          |
 | aliases     | Former addresses that lead to this post      | String    | -                | Optional                          |
 | body        | Markdown text                                | String    | -                | Not Null                          |

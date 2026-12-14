@@ -3,11 +3,7 @@ package com.ozerouali.blog;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -37,6 +33,7 @@ final class PostCheck {
         FrontMatter fields = frontMatter.get();
         return Stream.of(
                         missingFields(fields),
+                        missingTopics(fields),
                         unknownTopics(fields),
                         wrongAddress(fields),
                         duplicateAddress(fields.get("link"), name, addresses))
@@ -45,16 +42,22 @@ final class PostCheck {
     }
 
     private static List<String> missingFields(FrontMatter fields) {
-        return Stream.of("title", "date", "topic", "link")
+        return Stream.of("title", "date", "link")
                 .filter(required -> fields.get(required).isEmpty())
                 .map(required -> required + " is missing")
                 .toList();
     }
 
+    private static List<String> missingTopics(FrontMatter fields) {
+        return fields.list("topics").isEmpty()
+                ? List.of("topics is missing, write it like topics: [Java, Werk]")
+                : List.of();
+    }
+
     private static List<String> unknownTopics(FrontMatter fields) {
-        return Stream.of("topic", "extra_topic")
-                .filter(key -> !fields.get(key).isEmpty() && !Topics.ALL.contains(fields.get(key)))
-                .map(key -> "unknown " + key + " '" + fields.get(key) + "', choose from " + Topics.ALL)
+        return fields.list("topics").stream()
+                .filter(topic -> !Topics.ALL.contains(topic))
+                .map(topic -> "unknown topic '" + topic + "', choose from " + Topics.ALL)
                 .toList();
     }
 

@@ -60,7 +60,7 @@
 
 ### BR-001: Topics
 
-A post has one topic and may have a second one, both from: Java, Security, Frontend, Werk, Groei, Team, JCast, Leven. Choosing either one shows the post. Filters are offered in that order.
+A post has one or more topics, all from: Java, Security, Frontend, Werk, Groei, Team, JCast, Leven. Choosing any of them shows the post. Filters are offered in that order.
 
 ### BR-002: Empty Topics
 

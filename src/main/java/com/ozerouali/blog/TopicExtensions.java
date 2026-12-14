@@ -25,6 +25,8 @@ final class TopicExtensions {
     }
 
     private static List<String> topicsOf(Page post) {
-        return Topics.of(post.data().getString("topic"), post.data().getString("extra_topic"));
+        return post.data().getJsonArray("topics").stream()
+                .map(String.class::cast)
+                .toList();
     }
 }

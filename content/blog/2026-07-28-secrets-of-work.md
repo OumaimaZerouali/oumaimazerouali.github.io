@@ -2,8 +2,7 @@
 title: "Dingen over het werk, die niemand je vertelt"
 date: 2026-07-28 10:00:00 +0100
 link: /nl/2026/07/28/secrets-of-work/
-topic: Werk
-extra_topic: Team
+topics: [Werk, Team]
 image_path: "/assets/img/werktips.png"
 aliases:
   - /2026/07/28/secrets-of-work/

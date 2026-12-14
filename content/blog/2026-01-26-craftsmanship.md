@@ -2,8 +2,7 @@
 title: "De training die ik niet begreep (tot ik het wel deed)"
 date: 2026-01-26 14:00:00 +0100
 link: /nl/2026/01/26/craftsmanship/
-topic: Werk
-extra_topic: Groei
+topics: [Werk, Groei]
 image_path: "/assets/img/software_craftsmanship.jpg"
 aliases:
   - /2026/01/26/craftsmanship/

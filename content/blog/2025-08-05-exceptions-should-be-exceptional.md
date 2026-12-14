@@ -2,7 +2,7 @@
 title: "Exceptions: De Noodrem, niet de stuurwiel"
 date: 2025-08-05 08:00:00 +0100
 link: /nl/2025/08/05/exceptions-should-be-exceptional/
-topic: Java
+topics: [Java]
 image_path: "/assets/img/exceptions.png"
 aliases:
   - /2025/08/05/exceptions-should-be-exceptional/

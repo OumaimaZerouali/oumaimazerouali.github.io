@@ -2,7 +2,7 @@
 title: "Ik maakte een magazine voor drie mensen en dat was genoeg"
 date: 2026-07-24 10:00:00 +0100
 link: /nl/2026/07/24/jcast-magazine/
-topic: JCast
+topics: [JCast]
 image_path: "/assets/img/jcast-magazine.png"
 aliases:
   - /2026/07/24/jcast-magazine/

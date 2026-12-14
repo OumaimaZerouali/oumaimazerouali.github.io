@@ -2,7 +2,7 @@
 title: "JCast-merch ontwerpen (zonder enige designervaring)"
 date: 2026-01-23 12:00:00 +0100
 link: /nl/2026/01/23/jcast-merch/
-topic: JCast
+topics: [JCast]
 image_path: "/assets/img/logo.png"
 aliases:
   - /2026/01/23/jcast-merch/

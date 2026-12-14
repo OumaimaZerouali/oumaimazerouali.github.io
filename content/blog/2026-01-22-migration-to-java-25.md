@@ -2,7 +2,7 @@
 title: "Migratie naar Java 25 en Spring Boot 4: eerlijk, het was chaos"
 date: 2026-01-22 12:00:00 +0100
 link: /nl/2026/01/22/migration-to-java-25/
-topic: Java
+topics: [Java]
 image_path: "/assets/img/migration-to-java-25.jpg"
 aliases:
   - /2026/01/22/migration-to-java-25/

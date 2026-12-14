@@ -14,7 +14,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .wrap { max-width: 1184px; margin: 0 auto; padding: 0 1.5rem; }
 .masthead { padding: 10px 0; }
 /* One pinboard: header and hero share the dot grid; the hero starts 64px (header height) further down the pattern */
-.masthead, .cover, .post-hero { background: var(--accent) radial-gradient(rgba(31, 42, 55, 0.14) 1.5px, transparent 1.5px) 0 0 / 22px 22px; }
+.masthead, .cover, .post-hero { background: var(--accent) url('/assets/img/symbolen.svg') center top no-repeat; }
 .masthead .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
 .logo-link, .header-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.25rem; font-weight: 800; color: var(--ink); }
 .header-link { font: 700 1rem ui-monospace, Menlo, Monaco, monospace; }
@@ -22,7 +22,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 
 /* Home: the cover */
 
-.cover { background-position: 0 -64px; border-bottom: 6px solid var(--ink); overflow: hidden; }
+.cover { background-position: center -64px; border-bottom: 6px solid var(--ink); overflow: hidden; }
 .cover-grid { max-width: 1184px; margin: 0 auto; padding: 0 1.5rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; }
 .cover-text { padding: 1rem 0 2.25rem; display: flex; flex-direction: column; gap: 1rem; align-self: center; }
 .cover-text h1 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 900; }
@@ -61,7 +61,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .row time { font: 0.85rem ui-monospace, Menlo, Monaco, monospace; }
 
 /* Post */
-.post-hero { background-position: 0 -64px; border-bottom: 6px solid var(--ink); }
+.post-hero { background-position: center -64px; border-bottom: 6px solid var(--ink); }
 .post-hero .wrap { position: relative; min-height: 250px; display: flex; align-items: flex-end; }
 .ghost-number { font: 900 clamp(9rem, 20vw, 15rem)/1 ui-monospace, Menlo, Monaco, monospace; color: var(--peach); }
 .post-hero .ghost-number { position: absolute; right: 0; top: -1rem; }

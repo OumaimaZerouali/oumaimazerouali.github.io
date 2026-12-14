@@ -2,7 +2,7 @@
 title: "Testcontainers in Spring Boot: Van Snelle Winst tot Geavanceerde Zetten"
 date: 2025-10-05 08:00:00 +0100
 link: /nl/2025/10/05/testcontainers/
-topic: Java
+topics: [Java]
 image_path: "/assets/img/spongebob-testcontainers.png"
 aliases:
   - /2025/10/05/testcontainers/

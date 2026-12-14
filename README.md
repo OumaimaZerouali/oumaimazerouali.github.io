@@ -28,14 +28,13 @@ Maak `content/blog/JJJJ-MM-DD-slug.md`:
 title: "Titel van de post"
 date: 2026-12-14 10:00:00 +0100
 link: /nl/2026/12/14/slug/
-topic: Java
-extra_topic: Werk
+topics: [Java, Werk]
 image_path: /assets/img/naam.png
 ---
 Tekst.
 ```
 
-- `title`, `date`, `link` en `topic` zijn verplicht, de rest mag weg.
+- `title`, `date`, `link` en `topics` zijn verplicht, de rest mag weg.
 - Met `description:` (hoogstens 160 tekens) kies je zelf wat zoekmachines en gedeelde links tonen; anders is dat het begin van de tekst, na een openingsquote.
 - Onderwerpen: Java, Security, Frontend, Werk, Groei, Team, JCast, Leven.
 - De dag in `link` is dezelfde als in `date`.

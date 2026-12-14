@@ -2,7 +2,7 @@
 title: "Het is echt zo makkelijk: AI-chatbots bouwen met Java"
 date: 2026-02-25 14:00:00 +0100
 link: /nl/2026/02/25/its-really-that-easy/
-topic: Java
+topics: [Java]
 image_path: "/assets/img/its-really-that-easy.png"
 aliases:
   - /2026/02/25/its-really-that-easy/
