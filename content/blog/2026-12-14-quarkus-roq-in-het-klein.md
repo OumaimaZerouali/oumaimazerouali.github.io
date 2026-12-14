@@ -6,7 +6,7 @@ topic: Java
 extra_topic: JCast
 ---
 
-Maarten schreef hoe [jcast.dev van Hugo naar Quarkus Roq verhuisde](https://jcast.dev/blog/2026-12-11-jcast-dev-draait-op-quarkus-roq/).
+Maarten schreef hoe [jcast.dev van Hugo naar Quarkus Roq verhuisde](https://jcast.dev/blog/2026-12-15-jcast-dev-draait-op-quarkus-roq/).
 Ik las dat en dacht: dat wil ik ook. Alleen is mijn blog geen podcastwebsite; geen seizoenen, geen gasten, geen luisterplatformen. Dus hoe pak je het aan als het allemaal veel kleiner is?
 
 Een reden om te verhuizen had ik al. Mijn oude site draaide op Jekyll, en sommige browsers vertrouwden ze niet. Ik had een nieuwe look nodig én een nieuwe manier van hosten. En als je co-host bent van een Java-podcast, dan ligt Java wel voor de hand.
