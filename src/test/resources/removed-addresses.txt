@@ -1,0 +1,17 @@
+# Addresses of the old site that were removed on purpose (UC-006 BR-002).
+# English-only posts and the gallery, December 2026.
+/2025/01/14/journey-as-a-junior/
+/2025/02/06/i-love-my-job/
+/2025/02/09/springboot-vs-quarkus/
+/2025/02/12/spongebob-and-software/
+/2025/03/01/ramadan-and-work/
+/2025/03/10/what-if-we-wrote-code-like-poetry/
+/2025/04/02/java-and-kubernetes/
+/2025/04/04/my-first-kubecon/
+/2025/04/05/i-dont-know-everything/
+/2025/04/08/openapi-angular/
+/2025/05/08/jcast/
+/2025/05/18/what-if-your-code-had-a-personality/
+/2025/05/19/saying-no-to-say-yes-to-yourself/
+/gallery/
+/nl/gallery/

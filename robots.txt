@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://oumaimazerouali.github.io/sitemap.xml

@@ -1,0 +1,8 @@
+<li class="row" data-topics="{=post.topicKeys}">
+    <span class="row-number" aria-hidden="true">{=post.issueNumber}</span>
+    <div class="row-text">
+        <span class="kicker">{=post.topicLabel}</span>
+        <h3><a href="{=post.url}">{=post.title}</a></h3>
+    </div>
+    <time datetime="{=post.date.isoDay}">{=post.date.nlDate}</time>
+</li>

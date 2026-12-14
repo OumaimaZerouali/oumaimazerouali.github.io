@@ -1,8 +1,12 @@
-name: Build and deploy Jekyll site
+name: Build and deploy the blog
 
 on:
   push:
-    branches: ["main"]
+    branches: ["master"]
+  # A post with a date in the future goes online at the first of these runs after its date
+  # (06:17, 12:17 and 18:17 in Belgian winter time, one hour later in summer)
+  schedule:
+    - cron: "17 5,11,17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,40 +16,32 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          ruby-version: "3.4"
-          bundler-cache: true
+          distribution: temurin
+          java-version: "25"
+          cache: maven
 
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
+      - run: ./mvnw -B verify -Dlive.check=true
 
-      - name: Build site
-        env:
-          JEKYLL_ENV: production
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: target/roq
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

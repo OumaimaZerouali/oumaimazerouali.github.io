@@ -1,21 +1,7 @@
-# Jekyll build output
-_site/
-.jekyll-cache/
-.sass-cache/
-
-# Ruby
-.bundle/
-vendor/
-
-# Node
+target/
 node_modules/
-.vercel/
-
-# macOS
-.DS_Store
-
-# IDE
-.vscode/
+.quarkus/
 .idea/
-*.swp
-*.swo
+.claude/
+.DS_Store
+*.iml

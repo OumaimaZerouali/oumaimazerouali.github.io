@@ -1,0 +1,48 @@
+---
+title: zero
+description: Code, koppigheid en een beetje chaos. Wat ik leer terwijl ik dingen maak.
+layout: default
+home: true
+aliases:
+  - /nl/
+  - /posts/
+  - /nl/posts/
+  - /about/
+  - /nl/about/
+---
+<section class="cover" aria-labelledby="cover-title">
+    <div class="cover-grid">
+        <div class="cover-text">
+            <h1 id="cover-title">Code, koppigheid en een beetje chaos.</h1>
+            <p class="cover-sub">Wat ik leer terwijl ik dingen maak.</p>
+            {#for post in site.collections.blog}{#if post_count == 1}
+            <a class="cover-story" href="{=post.url}"><span class="kicker">NIEUWSTE · NR. {=post.issueNumber}</span><strong>{=post.title}</strong></a>
+            {/if}{/for}
+            <div class="cover-side">
+                {#for post in site.collections.blog}{#if post_count == 2 || post_count == 3}
+                <a href="{=post.url}">{=post.title}</a>
+                {/if}{/for}
+            </div>
+        </div>
+        {#include partials/cover-visual.html /}
+    </div>
+</section>
+
+<section class="contents" aria-labelledby="contents-title">
+    <div class="contents-head">
+        <h2 id="contents-title">Alle posts</h2>
+    <div class="filters" role="group" aria-label="Filter op onderwerp">
+        <button type="button" data-filter="all" aria-pressed="true">Alles</button>
+        {#for topic in site.collections.blog.topics}
+        <button type="button" data-filter="{=topic}" aria-pressed="false">{=topic}</button>
+        {/for}
+    </div>
+    </div>
+    <p id="filter-status" class="sr-only" role="status"></p>
+    <ol class="rows">
+        {#for post in site.collections.blog}
+        {#include partials/row post=post /}
+        {/for}
+    </ol>
+    <nav class="pager" aria-label="Pagina's met posts" hidden></nav>
+</section>

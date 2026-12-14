@@ -1,0 +1,19 @@
+---
+title: Niet gevonden
+layout: default
+link: /404.html
+sitemap: false
+---
+<section class="cover" aria-labelledby="not-found-title">
+    <div class="cover-grid">
+        <div class="cover-text">
+            <h1 id="not-found-title">404: deze pagina is koffie gaan halen</h1>
+            <p class="cover-sub">Ze komt niet meer terug. Hier is wel genoeg te lezen.</p>
+            {#for post in site.collections.blog}{#if post_count == 1}
+            <a class="cover-story" href="{=post.url}"><span class="kicker">NIEUWSTE · NR. {=post.issueNumber}</span><strong>{=post.title}</strong></a>
+            {/if}{/for}
+            <a class="cover-back" href="/">Terug naar alle posts</a>
+        </div>
+        {#include partials/cover-visual.html /}
+    </div>
+</section>

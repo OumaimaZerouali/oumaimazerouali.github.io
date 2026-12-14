@@ -1,0 +1,5 @@
+---
+link: /feed.xml
+sitemap: false
+---
+{#include partials/feed /}

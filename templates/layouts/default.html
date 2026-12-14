@@ -1,0 +1,62 @@
+{@io.quarkiverse.roq.frontmatter.runtime.model.Page page}
+{@io.quarkiverse.roq.frontmatter.runtime.model.Site site}
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{#if page.data.containsKey('home')}zero - {=site.description}{#else}{=page.title} | zero{/if}</title>
+    <meta name="description" content="{=page.data.getString('description', site.description)}">
+    <link rel="canonical" href="{=page.url.absolute}">
+    <meta property="og:title" content="{=page.title}">
+    <meta property="og:description" content="{=page.data.getString('description', site.description)}">
+    <meta property="og:url" content="{=page.url.absolute}">
+    <meta property="og:site_name" content="zero">
+    {#if page.data.containsKey('image_path')}<meta property="og:image" content="https://www.ozerouali.com{=page.data.getString('image_path')}">{/if}
+    <link rel="alternate" type="application/rss+xml" title="zero" href="/feed.xml">
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<a href="#main-content" class="skip-to-content">Direct naar de inhoud</a>
+
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie toestemming" hidden>
+    <p>🍪 Deze website gebruikt cookies voor analytics (anoniem). Wil je dat we je bezoek meten?</p>
+    <div class="cookie-buttons">
+        <button type="button" id="accept-cookies">Ja, is goed</button>
+        <button type="button" id="decline-cookies">Nee, liever niet</button>
+    </div>
+</div>
+
+<header class="masthead">
+    <div class="wrap">
+        <a href="/" class="logo-link">Oumaima</a>
+        <a href="https://jcast.dev" target="_blank" rel="noopener noreferrer" class="header-link">jcast.dev</a>
+    </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+    {#insert /}
+</main>
+
+<footer>
+    <div class="wrap site-footer">
+        <ul class="footer-socials" aria-label="Sociale media">
+            <li><a href="https://github.com/OumaimaZerouali" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/oumaima-zerouali-16b189223" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/_oumietje_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+        <p class="footer-copy">© {=site.currentYear} Oumaima</p>
+        <button type="button" id="cookie-settings">Cookies</button>
+    </div>
+</footer>
+
+<script type="module" src="/js/posts-list.js"></script>
+<script type="module" src="/js/table-of-contents.js"></script>
+<script type="module" src="/js/comments.js"></script>
+<script type="module" src="/js/consent.js"></script>
+<script type="module" src="/js/scrollable-blocks.js"></script>
+</body>
+</html>

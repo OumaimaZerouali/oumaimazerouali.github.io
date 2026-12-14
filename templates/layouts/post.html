@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{@io.quarkiverse.roq.frontmatter.runtime.model.DocumentPage page}
+<article>
+    <header class="post-hero">
+        <div class="wrap">
+            <span class="ghost-number" aria-hidden="true">{=page.issueNumber}</span>
+            <div class="post-title">
+                <p class="badge">{=page.topicLabel} · <time datetime="{=page.date.isoDay}">{=page.date.nlDate}</time> · {=page.readingMinutes} min lezen</p>
+                <h1>{=page.title}</h1>
+            </div>
+            <img class="hero-art" src="/assets/img/zero-avatar.png" alt="">
+        </div>
+    </header>
+
+    <div class="post-layout">
+        <aside class="post-aside">
+            <details class="toc" hidden>
+                <summary class="kicker">IN DIT ARTIKEL</summary>
+                <ul></ul>
+            </details>
+        </aside>
+        <div class="post-column">
+            <div class="episode-body">
+                {#insert /}
+            </div>
+            <p class="suggest"><a href="https://github.com/OumaimaZerouali/oumaimazerouali.github.io/edit/master/content/{=page.sourcePath}" target="_blank" rel="noopener noreferrer">Stel een aanpassing voor</a></p>
+            <section class="comments" aria-label="Reacties">
+                <button type="button" class="show-comments" hidden>Toon reacties</button>
+                <p class="comments-note" role="status" hidden></p>
+                <div class="giscus-wrapper"></div>
+            </section>
+        </div>
+    </div>
+
+    {#let older=page.olderPost}
+    {#if older}
+    <a class="next-post" href="{=older.url}">
+        <span class="ghost-number" aria-hidden="true">{=older.issueNumber}</span>
+        <span class="next-text"><span class="kicker">VOLGENDE IN DIT NUMMER</span><strong>{=older.title}</strong></span>
+        <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    {/if}
+    {/let}
+</article>
