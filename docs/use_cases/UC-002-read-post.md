@@ -93,3 +93,7 @@ Nothing of the Comment Service is loaded before the reader asks for the comments
 ### BR-006: Accessible Posts
 
 Every post meets WCAG 2.2 level AA. Images have a text that says what they show, links in running text are recognisable without colour, and code that scrolls can be scrolled with a keyboard. The blog is not put online with a failure an automatic check can find.
+
+### BR-007: Found And Shared
+
+Every post tells search engines and social networks what it is about: its own description of at most 160 characters, its image, its title, its author and its publication date. A description written with the post is used as it is; without one the start of the text is used, after any opening quote.

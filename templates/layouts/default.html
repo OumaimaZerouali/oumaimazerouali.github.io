@@ -5,15 +5,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{#if page.data.containsKey('home')}zero - {=site.description}{#else}{=page.title} | zero{/if}</title>
-    <meta name="description" content="{=page.data.getString('description', site.description)}">
+    {#let title=page.title description=page.metaDescription image=page.shareImage}
+    <title>{#if page.data.containsKey('home')}{=site.title} - {=page.data.getString('tagline')}{#else}{=title} | {=site.title}{/if}</title>
+    <meta name="description" content="{=description}">
     <link rel="canonical" href="{=page.url.absolute}">
-    <meta property="og:title" content="{=page.title}">
-    <meta property="og:description" content="{=page.data.getString('description', site.description)}">
+    <meta property="og:type" content="{#if page.data.containsKey('topic')}article{#else}website{/if}">
+    <meta property="og:title" content="{=title}">
+    <meta property="og:description" content="{=description}">
     <meta property="og:url" content="{=page.url.absolute}">
-    <meta property="og:site_name" content="zero">
-    {#if page.data.containsKey('image_path')}<meta property="og:image" content="https://www.ozerouali.com{=page.data.getString('image_path')}">{/if}
-    <link rel="alternate" type="application/rss+xml" title="zero" href="/feed.xml">
+    <meta property="og:site_name" content="{=site.title}">
+    <meta property="og:image" content="{=image}">
+    <meta name="twitter:card" content="summary_large_image">
+    {/let}
+    {#if page.data.containsKey('home')}<script type="application/ld+json">{=page.homeData.raw}</script>{/if}
+    {#insert structuredData /}
+    <link rel="alternate" type="application/rss+xml" title="{=site.title}" href="/feed.xml">
     <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
     <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
@@ -44,9 +50,9 @@
 <footer>
     <div class="wrap site-footer">
         <ul class="footer-socials" aria-label="Sociale media">
-            <li><a href="https://github.com/OumaimaZerouali" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/oumaima-zerouali-16b189223" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/_oumietje_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            {#for social in site.profiles}
+            <li><a href="{=social.url}" target="_blank" rel="noopener noreferrer">{=social.name}</a></li>
+            {/for}
         </ul>
         <p class="footer-copy">© {=site.currentYear} Oumaima</p>
         <button type="button" id="cookie-settings">Cookies</button>

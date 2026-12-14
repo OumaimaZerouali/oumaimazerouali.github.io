@@ -1,4 +1,4 @@
-# zero
+# Oumaima
 
 Blog van Oumaima Zerouali op [www.ozerouali.com](https://www.ozerouali.com), gebouwd met
 [Quarkus Roq](https://docs.quarkiverse.io/quarkus-roq/dev/) in de stijl van jcast.dev.
@@ -36,6 +36,7 @@ Tekst.
 ```
 
 - `title`, `date`, `link` en `topic` zijn verplicht, de rest mag weg.
+- Met `description:` (hoogstens 160 tekens) kies je zelf wat zoekmachines en gedeelde links tonen; anders is dat het begin van de tekst, na een openingsquote.
 - Onderwerpen: Java, Security, Frontend, Werk, Groei, Team, JCast, Leven.
 - De dag in `link` is dezelfde als in `date`.
 - Gebruik in de tekst `##` en `###`, en sla geen niveau over. Vanaf drie `##`-titels komt er een inhoudstafel.

@@ -101,3 +101,7 @@ The home page meets WCAG 2.2 level AA: it works with a keyboard, a screen reader
 ### BR-011: A Wrong Address Leads Back
 
 A reader who asks for a page that does not exist sees a page in the style of the blog, with the newest post and a way to all posts.
+
+### BR-012: Found And Shared
+
+The home page tells search engines and social networks what the blog is and who writes it: a title of at most 60 characters, a description, an image to show when the address is shared, and the profiles of the author. The home page does not jump while its pictures load.

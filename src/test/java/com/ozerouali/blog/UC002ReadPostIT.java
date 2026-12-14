@@ -2,6 +2,7 @@ package com.ozerouali.blog;
 
 import com.microsoft.playwright.Route;
 import com.microsoft.playwright.options.LoadState;
+import io.vertx.core.json.JsonObject;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
@@ -119,6 +120,29 @@ class UC002ReadPostIT extends BrowserTest {
         var published = TextFiles.entries(Path.of("src/test/resources/published-addresses.txt"));
 
         assertThat(SiteAddresses.missing(Path.of("target/roq"), published)).isEmpty();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", businessRules = "BR-007")
+    void givenPostWithoutDescription_whenOpenPost_thenDescribesItWithItsOwnText() {
+        visit(TestPosts.address(9));
+
+        assertThat(page.locator("meta[name=description]")).hasAttribute("content", "Over het team.");
+        assertThat(page.locator("meta[property='og:type']")).hasAttribute("content", "article");
+        assertThat(page).hasTitle("Post 09 | Oumaima");
+    }
+
+    @Test
+    @UseCase(id = "UC-002", businessRules = "BR-007")
+    void givenPost_whenOpenPost_thenTellsSearchEnginesWhatItIs() {
+        visit(TestPosts.address(10));
+
+        var data = new JsonObject(page.locator("script[type='application/ld+json']").textContent());
+        assertThat(data.getString("@type")).isEqualTo("BlogPosting");
+        assertThat(data.getString("headline")).isEqualTo("Post 10");
+        assertThat(data.getString("datePublished")).isEqualTo("2026-01-10T10:00:00+01:00");
+        assertThat(data.getString("image")).isEqualTo("https://www.ozerouali.com/assets/img/zero-avatar.png");
+        assertThat(data.getString("description")).hasSizeLessThanOrEqualTo(160);
     }
 
     @Test

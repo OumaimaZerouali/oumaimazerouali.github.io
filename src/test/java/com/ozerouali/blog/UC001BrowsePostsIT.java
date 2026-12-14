@@ -181,4 +181,25 @@ class UC001BrowsePostsIT extends BrowserTest {
     private Locator pageButton(int number) {
         return page.getByLabel("Pagina " + number, new Page.GetByLabelOptions().setExact(true));
     }
+
+    @Test
+    @UseCase(id = "UC-001", businessRules = "BR-012")
+    void givenHomePage_whenOpen_thenCanBeFoundAndShared() {
+        visit("/");
+
+        assertThat(page).hasTitle("Oumaima - Code, koppigheid en een beetje chaos");
+        assertThat(page.locator("meta[property='og:image']"))
+                .hasAttribute("content", "https://www.ozerouali.com/assets/img/deel-kaart.png");
+        var data = page.locator("script[type='application/ld+json']").textContent();
+        assertThat(data).contains("WebSite", "Person", "https://github.com/OumaimaZerouali");
+    }
+
+    @Test
+    @UseCase(id = "UC-001", businessRules = "BR-012")
+    void givenCoverPicture_whenOpenHomePage_thenKeepsRoomForIt() {
+        visit("/");
+
+        assertThat(page.locator(".cover-art")).hasAttribute("width", "800");
+        assertThat(page.locator(".cover-art")).hasAttribute("height", "800");
+    }
 }
