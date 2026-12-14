@@ -7,7 +7,6 @@ image_path: "/assets/img/error-motivation-not-found.png"
 aliases:
   - /2025/08/01/error-404-motiviation-not-found/
 ---
->"I'll have you know that I stubbed my toe last week and only cried for 20 minutes." - Spongebob SquarePants
 
 We hebben het allemaal wel eens meegemaakt: van die dagen dat je vol energie zit en een nieuw project induikt.  
 De code stroomt, de tests slagen, en je voelt je de meester van de digitale wereld.  
@@ -19,7 +18,7 @@ Dit is niet zomaar uitstelgedrag.
 Het project dat ooit zo veelbelovend leek, voelt nu als een ondoorgrondelijk, onbekend terrein.  
 Je weet dat je iets moet doen, maar je hebt geen idee waar te beginnen.
 
-## De Vreemdeling in Je Eigen Code
+## De vreemdeling in je eigen code
 Een van de meest voorkomende redenen voor dit gevoel is dat je codebase voelt alsof hij van iemand anders is.  
 Zelfs als je het zelf hebt geschreven, kan een project van een paar maanden geleden ineens een vreemde aanvoelen.
 
@@ -30,14 +29,14 @@ Zelfs als je het zelf hebt geschreven, kan een project van een paar maanden gele
 Dit zijn de momenten dat je beseft dat je hebt geïnvesteerd in een lastpost: **technische schuld**.  
 Het is alsof je jaren hebt uitgesteld om af te wassen, en nu sta je voor een berg vuile borden zo hoog dat je de motivatie verliest om te beginnen.
 
-## De Eindeloze Refactor-lus
+## De eindeloze refactor-lus
 Naast technische schuld is er nog een grote motivatie-killer: de constante behoefte om te veranderen.  
 De ene dag heb je een geweldig idee voor het design, een nieuw kleurenschema, of een andere aanpak van de architectuur.  
 Een paar dagen later verander je van gedachten en besluit je alles te refactoren.  
 Deze eindeloze lus van “nu maak ik het perfect” is een valstrik.  
 Je houdt nooit lang genoeg vast aan één idee om het af te maken, en je eindigt met een gefragmenteerd, half-af project en nul motivatie.
 
-## Hoe Herverbinden
+## Hoe herverbinden
 Het herstellen van de relatie met je codebase vereist een paar strategische stappen.  
 Het is geen snelle oplossing, maar een investering in de toekomst.
 

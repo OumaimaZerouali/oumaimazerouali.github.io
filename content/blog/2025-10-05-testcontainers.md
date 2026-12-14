@@ -18,7 +18,7 @@ Na ermee te hebben geëxperimenteerd en mijn bevindingen te hebben gedeeld met c
 
 Deze post is mijn poging dat te doen: het uitleggen van het **waarom**, het **hoe**, en de **praktijkpatronen** die ik nu in mijn projecten gebruik.
 
-## Het Probleem dat Ik Eerder Had
+## Het probleem dat ik eerder had
 Ik moet toegeven:  
 ik probeerde integratietests altijd te vermijden wanneer ik kon.  
 Mocks waren mijn beste vrienden: snel, voorspelbaar, en makkelijk op te zetten.  
@@ -38,7 +38,7 @@ Voor een Spring Boot-app die PostgreSQL nodig heeft en e-mails verstuurt, zien d
 
 **Testcontainers** was de game-changer die ik nodig had.
 
-## Snel aan de Slag
+## Snel aan de slag
 
 Voordat ik dieper inga, eerst een setup:
 
@@ -64,7 +64,7 @@ Maven:
 </dependency>
 ````
 
-## De Standaardaanpak (Goed, Maar Beperkt)
+## De standaardaanpak (goed, maar beperkt)
 
 De meeste tutorials laten dit zien, en eerlijk, het werkt prima voor eenvoudige cases:
 
@@ -97,7 +97,7 @@ class UserRepositoryTest {
 
 Perfect voor eenvoudige gevallen. JUnit start een PostgreSQL-container, Spring Boot configureert deze via `@DynamicPropertySource`, de test draait tegen een echte database, en de container wordt netjes opgeruimd na afloop.
 
-### Wat Gebeurt Er Achter de Schermen?
+### Wat gebeurt er achter de schermen?
 
 Wanneer je op “Run Test” klikt, gebeurt dit (vereenvoudigd):
 
@@ -118,7 +118,7 @@ Maar in echte projecten liep ik al snel tegen situaties aan waarbij ik moest:
 
 Daar wordt het pas interessant…
 
-## Volgende Stap: ApplicationContextInitializer
+## Volgende stap: ApplicationContextInitializer
 
 Wanneer ik meer controle nodig heb, biedt Spring Boot een krachtige hook:
 **`ApplicationContextInitializer<ConfigurableApplicationContext>`**.
@@ -132,7 +132,7 @@ Dit draait **voordat** je applicatiecontext start, en laat je toe om:
 
 Ik zie dit als de “professionele” manier om Testcontainers in Spring Boot op te zetten.
 
-### Hoe de Professionele Setup Werkt
+### Hoe de professionele setup werkt
 
 Wanneer je `ApplicationContextInitializer` gebruikt, gebeurt dit:
 
@@ -251,7 +251,7 @@ Verschillen:
 
 Beide werken identiek in je tests. Kies smtp4dev voor geavanceerde relay-features of bestaande projecten, Mailpit voor snelle opstart en kleine Docker footprint.
 
-### PostgreSQL met Initialisatie Scripts
+### PostgreSQL met initialisatie scripts
 
 Soms wil ik geen lege database, maar schema + seed data laden:
 
@@ -277,7 +277,7 @@ public class TestDatabaseInitializer implements ApplicationContextInitializer<Co
 
 De truc: **`withCopyFileToContainer`** → schema in `/docker-entrypoint-initdb.d/` plaatsen. Postgres voert dit automatisch uit bij opstart.
 
-## Gespecialiseerde Containers vs GenericContainer
+## Gespecialiseerde containers vs GenericContainer
 
 Je ziet dat ik zowel `PostgreSQLContainer` als `GenericContainer` heb gebruikt.
 

@@ -7,8 +7,6 @@ image_path: "/assets/img/exceptions.png"
 aliases:
   - /2025/08/05/exceptions-should-be-exceptional/
 ---
-> "You don't need a license to drive a sandwich." — SpongeBob SquarePants
-
 Als developers wordt ons verteld dat we fouten moeten afhandelen.  
 Maar hoe we dat doen beïnvloedt echt hoe onze code werkt.  
 
@@ -28,7 +26,7 @@ Martin Fowler zei het het beste:
 
 Laten we dat even uit elkaar halen.
 
-## Wat Telt *Echt* als “Uitzonderlijk”?
+## Wat telt *echt* als “uitzonderlijk”?
 
 Denk aan een exception als een brandalarm.  
 Het mag alleen afgaan wanneer er echt iets mis is.  
@@ -51,7 +49,7 @@ Een snelle check:
 
 Als het iets is dat je *zou verwachten*, handel het gewoon af met normale logica.
 
-## Wanneer Een Exception Wél Sinnig Is
+## Wanneer een exception wél zinnig is
 
 Hier is een goed voorbeeld van wanneer een exception logisch is.
 
@@ -67,7 +65,7 @@ public static double wortel(double getal) {
 Deze methode moet wortels berekenen. Als je er een negatief getal in stopt, kan hij dat letterlijk niet doen.
 Dus ja, een exception is terecht. Dit is niet zomaar “foute input”, het breekt de regels van wat de methode überhaupt kan doen.
 
-## Wat Te Doen Wanneer Fouten *Niet* Uitzonderlijk Zijn
+## Wat te doen wanneer fouten *niet* uitzonderlijk zijn
 
 Laten we het hebben over validatie.
 
@@ -75,7 +73,7 @@ Stel, een gebruiker registreert zich met een slecht e-mailadres *en* een zwak wa
 Wil je voor elk probleem een exception gooien en stoppen na het eerste?
 Of wil je alle problemen tegelijk tonen?
 
-### De Verkeerde Manier
+### De verkeerde manier
 
 ```java
 if (!email.contains("@")) {
@@ -89,7 +87,7 @@ if (password.length() < 8) {
 Dit stopt na de eerste fout, dus de gebruiker moet één probleem tegelijk oplossen.
 Super irritant.
 
-### Een Betere Manier: Notification Pattern
+### Een betere manier: Notification Pattern
 
 Verzamel alle problemen tegelijk:
 
@@ -120,7 +118,7 @@ Nu krijgt de gebruiker *alle* feedback tegelijk.
 De backend blijft rustig.
 Geen noodrem nodig.
 
-## Custom Exceptions: Wanneer Ze Wél Handig Zijn
+## Custom exceptions: wanneer ze wél handig zijn
 
 Custom exceptions zijn prima wanneer ze iets *specifieks* betekenen, vooral in businesslogica.
 
@@ -148,7 +146,7 @@ try {
 
 Doel: fouten *begrijpelijk* en *handelbaar* maken.
 
-## De Verborgen Kosten van Misbruik van Exceptions
+## De verborgen kosten van misbruik van exceptions
 
 **1. Performance**
 Exceptions gooien is niet gratis.
@@ -165,7 +163,7 @@ Gooi je een exception voor foute input in de backend, dan stuurt hij misschien g
 Maar dat is geen serverfout, het is een gebruikersfout.
 Stuur liever een `400 Bad Request` met een nette JSON die uitlegt wat er mis is.
 
-## Het Grote Geheel: Wees Duidelijk, Niet “Slim”
+## Het grote geheel: wees duidelijk, niet “slim”
 
 Exceptions gooien voor normale dingen voelt eerst slim.
 Maar slimme code veroudert slecht.
