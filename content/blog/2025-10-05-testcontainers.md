@@ -1,5 +1,5 @@
 ---
-title: "Testcontainers in Spring Boot: Van Snelle Winst tot Geavanceerde Zetten"
+title: "Testcontainers in Spring Boot: test tegen het echte werk"
 date: 2025-10-05 08:00:00 +0100
 link: /nl/2025/10/05/testcontainers/
 topics: [Java]
@@ -7,49 +7,29 @@ image_path: "/assets/img/spongebob-testcontainers.png"
 aliases:
   - /2025/10/05/testcontainers/
 ---
-> "Testcontainers is like having SpongeBob at the helm of your CI: cheerful, reliable, and somehow turning chaos into perfection." - Me
 
-Als junior developer ben ik constant nieuwe tools en werkwijzen aan het leren.  
-Een les van mijn senioren die echt bij me bleef hangen was deze: _mocking brengt je maar tot een bepaald punt_.  
-Op een gegeven moment moet je testen tegen het echte werk: een echte database, een echte message broker, een echte service.  
+Als junior developer leer ik constant nieuwe tools. Eén les van mijn senioren is echt blijven hangen: mocking brengt je maar tot een bepaald punt. Op een gegeven moment moet je testen tegen het echte werk. Een echte database, een echte message broker, een echte service.
 
-Toen ontdekte ik **Testcontainers**, en het veranderde volledig hoe ik integratietests schrijf in Java en Spring Boot.  
-Na ermee te hebben geëxperimenteerd en mijn bevindingen te hebben gedeeld met collega’s, besefte ik dat ik alles wat ik had geleerd op één plek wilde vastleggen.  
+Toen ontdekte ik **Testcontainers**. Ik heb ermee geëxperimenteerd, mijn bevindingen gedeeld met collega's, en daarna wou ik alles op één plek hebben. Dat is deze post.
 
-Deze post is mijn poging dat te doen: het uitleggen van het **waarom**, het **hoe**, en de **praktijkpatronen** die ik nu in mijn projecten gebruik.
+## Waarom ik integratietests vermeed
 
-## Het probleem dat ik eerder had
-Ik moet toegeven:  
-ik probeerde integratietests altijd te vermijden wanneer ik kon.  
-Mocks waren mijn beste vrienden: snel, voorspelbaar, en makkelijk op te zetten.  
+Ik geef het toe: als ik een integratietest kon vermijden, deed ik dat. Mocks waren mijn beste vrienden. Snel, voorspelbaar en makkelijk op te zetten.
 
-Maar hoe graag ik ze ook gebruikte, sommige dingen kun je gewoon niet faken.  
-Een mailserver, een echte PostgreSQL-database — geen enkele mock kon dat echt repliceren.  
+Alleen kun je sommige dingen niet faken. Een mock van PostgreSQL gedraagt zich zoals jij denkt dat PostgreSQL zich gedraagt, en daar zit net het probleem.
 
-Ik liep al snel tegen dezelfde frustrerende scenario’s aan die we allemaal kennen: tests die op mijn machine slagen maar falen in CI, of collega’s die uren besteden aan het klaarmaken van de omgeving om tests te kunnen draaien.  
+Dus krijg je de klassiekers: tests die op jouw machine slagen en in CI falen, of collega's die uren bezig zijn om hun omgeving klaar te zetten. Stel dat je Spring Boot-app PostgreSQL gebruikt en mails verstuurt, dan heb je drie opties:
 
-Voor een Spring Boot-app die PostgreSQL nodig heeft en e-mails verstuurt, zien de opties er zo uit:
-
-| Benadering                                                  | Voordelen                                                                                                                  | Nadelen                                                                                                                               |
-|-------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| **Lokale installatie**<br/>Installeer PostgreSQL & SMTP lokaal | - Testen tegen echte services<br/> - Geen mocking nodig                                                                    | - Verschillende versies op verschillende machines<br/> - “Werkt op mijn laptop” syndroom<br/> - Pijnlijke CI-setup<br/> - Achtergebleven testdata |
-| **Alles mocken**<br/>Gebruik mock databases & services      | - Snelle testuitvoering<br/> - Geen externe afhankelijkheden                                                               | - Test geen echte integratie<br/> - Mocks wijken af van de werkelijkheid<br/> - Valse zekerheid                                      |
-| **Testcontainers**<br/>Echte services in Docker             | - Echte integratietests<br/> - Consistent op alle machines<br/> - Geen installatie gedoe<br/> - Schone staat bij elke run | - Vereist Docker<br/> - Iets langzamer dan mocks                                                                                      |
-
-**Testcontainers** was de game-changer die ik nodig had.
+| Aanpak | Voordeel | Nadeel |
+|---|---|---|
+| **Alles lokaal installeren** | Je test tegen echte services | Iedereen heeft een andere versie, CI is een pijn, oude testdata blijft hangen |
+| **Alles mocken** | Snel, niks nodig van buitenaf | Je test geen echte integratie |
+| **Testcontainers** | Echte services in Docker, overal hetzelfde, proper bij elke run | Je hebt Docker nodig en het is iets trager dan mocks |
 
 ## Snel aan de slag
 
-Voordat ik dieper inga, eerst een setup:
+Je hebt Java 21 of hoger, Maven en een draaiende Docker nodig. En deze dependencies:
 
-**Vereisten:**
-- Java **21+**
-- Maven
-- Docker Desktop draaiend
-
-**Dependencies toevoegen:**
-
-Maven:
 ```xml
 <dependency>
     <groupId>org.testcontainers</groupId>
@@ -62,11 +42,9 @@ Maven:
     <artifactId>postgresql</artifactId>
     <scope>test</scope>
 </dependency>
-````
+```
 
-## De standaardaanpak (goed, maar beperkt)
-
-De meeste tutorials laten dit zien, en eerlijk, het werkt prima voor eenvoudige cases:
+De meeste tutorials tonen dan dit, en voor eenvoudige gevallen is dat prima:
 
 ```java
 @Testcontainers
@@ -95,75 +73,31 @@ class UserRepositoryTest {
 }
 ```
 
-Perfect voor eenvoudige gevallen. JUnit start een PostgreSQL-container, Spring Boot configureert deze via `@DynamicPropertySource`, de test draait tegen een echte database, en de container wordt netjes opgeruimd na afloop.
+JUnit start een PostgreSQL-container, `@DynamicPropertySource` geeft de gegevens door aan Spring, je test draait tegen een echte database en daarna wordt alles opgeruimd.
 
-### Wat gebeurt er achter de schermen?
-
-Wanneer je op “Run Test” klikt, gebeurt dit (vereenvoudigd):
+Als je op "Run Test" klikt, gebeurt er ongeveer dit:
 
 <p align="center">
     <img src="/assets/img/simplified.svg" alt="Stroomschema: je klikt op Run Test, Testcontainers haalt het Docker-image op, de container start, er wordt gewacht tot de health check slaagt, Spring verbindt met de container, je test draait en daarna stopt de container en ruimt op." style="height: 550px">
 </p>
 
-Het wachten is cruciaal.
-Testcontainers kijkt niet alleen of de poort open is, maar wacht totdat de service daadwerkelijk klaar is om verbindingen te accepteren.
-Daarom werken je tests “gewoon” zonder flakey failures.
+Het wachten is belangrijk. Testcontainers wacht tot de service klaar is, en niet alleen tot de container gestart is. Daardoor heb je geen tests die de ene keer slagen en de andere keer niet.
 
-Maar in echte projecten liep ik al snel tegen situaties aan waarbij ik moest:
+In echte projecten had ik al snel meer nodig: meerdere containers samen, een database die al gevuld is, wachten op een REST API, mails testen zonder echte mailserver.
 
-* Meerdere containers starten die met elkaar praten
-* Mijn database vooraf vullen met schema of seed data
-* Wachten tot een REST API klaar is, niet alleen een poort
-* E-mails testen tegen een fake SMTP-server
+## Meer controle met ApplicationContextInitializer
 
-Daar wordt het pas interessant…
-
-## Volgende stap: ApplicationContextInitializer
-
-Wanneer ik meer controle nodig heb, biedt Spring Boot een krachtige hook:
-**`ApplicationContextInitializer<ConfigurableApplicationContext>`**.
-
-Dit draait **voordat** je applicatiecontext start, en laat je toe om:
-
-* Containers handmatig te starten met volledige controle
-* Complexe wachtstrategieën te configureren
-* Custom properties in Spring’s environment te injecteren
-* Containerconfiguraties te hergebruiken over meerdere testklassen
-
-Ik zie dit als de “professionele” manier om Testcontainers in Spring Boot op te zetten.
-
-### Hoe de professionele setup werkt
-
-Wanneer je `ApplicationContextInitializer` gebruikt, gebeurt dit:
+Spring Boot heeft daar iets voor: `ApplicationContextInitializer`. Die draait **voor** je applicatiecontext start. Je start er zelf je containers in, kiest waarop je wacht, en geeft de instellingen door aan Spring. En je kunt hem hergebruiken in al je testklassen.
 
 <p align="center">
     <img src="/assets/img/testcontainers.svg" alt="Volgordediagram: Spring roept initialize() aan, de initializer start de containers via Testcontainers en Docker, wacht op de health checks, geeft spring.datasource.url, spring.mail.host en spring.mail.port door, Spring laadt de context, de tests draaien tegen de echte services en het opruimen gebeurt automatisch." style="height: 550px">
 </p>
 
-Je krijgt volledige controle over de opstartvolgorde en kunt containers precies configureren zoals jij wilt.
+### Voorbeeld: mails testen
 
-### Praktijkvoorbeeld: E-mails testen met smtp4dev (of Mailpit)
+Mijn app verstuurt mails, en ik wou dat testen zonder echte inboxen te spammen. Daarvoor bestaan er fake SMTP-servers. Ze vangen je mails op, en via een REST API kun je nakijken wat er binnenkwam.
 
-Mijn app verstuurt e-mails, en ik moest realistisch testen zonder echte inboxen te spammen.
-
-**smtp4dev** is een fake SMTP-server die e-mails opvangt en via een REST API beschikbaar stelt.
-Het bestaat al jaren, is volwassen en biedt features zoals relay-testing en authenticatiesimulatie.
-Perfect voor uitgebreide e-mailtests.
-
-**Mailpit** is een modern alternatief geschreven in Go: lichter, sneller opstartend, en met een strakke UI.
-Ook uitstekende zoekfunctionaliteit en ingebouwde spam-analyse.
-Voor nieuwe projecten in 2025 is Mailpit vaak de go-to, maar smtp4dev blijft solide voor bestaande projecten.
-
-Beide bieden REST APIs, ondersteunen SMTP-authenticatie en hebben een web UI voor handmatige inspectie.
-Belangrijkste verschillen:
-
-* **Performance**: Mailpit start sneller en gebruikt minder geheugen (~10-20MB vs ~50-100MB)
-* **UI**: Mailpit heeft een moderne, responsive interface
-* **Features**: smtp4dev heeft meer enterprise-features; Mailpit focust op eenvoud
-* **Docker grootte**: Mailpit image is kleiner (~15MB vs ~200MB)
-
-Voor de meeste Spring Boot integratietests werkt beide prima.
-Hier laat ik smtp4dev zien, maar switchen naar Mailpit is simpel door de image naam te veranderen.
+Ik gebruik hier **smtp4dev**. **Mailpit** is een moderner alternatief, geschreven in Go en een stuk lichter. Begin je aan een nieuw project, dan zou ik Mailpit eens bekijken. Heb je smtp4dev al draaien, dan is er geen reden om te wisselen.
 
 ```java
 public class Smtp4devTestContainerInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
@@ -186,7 +120,7 @@ public class Smtp4devTestContainerInitializer implements ApplicationContextIniti
 }
 ```
 
-Nu in een test:
+En dan in je test:
 
 ```java
 @SpringBootTest
@@ -209,18 +143,18 @@ class KrustyKrabEmailServiceTest {
         List<Map<String, Object>> messages = rest.getForObject(messagesApi, List.class);
         
         assertEquals(1, messages.size());
-        assertThat(messages.get(0).get("subject").toString()).isEqualTo("Welcome"));
+        assertThat(messages.get(0).get("subject").toString()).isEqualTo("Welcome");
     }
 }
 ```
 
-Belangrijke punten:
+Drie dingen om te onthouden:
 
-* **`withExposedPorts(80, 25)`** → web UI + SMTP poort openstellen
-* **`waitingFor(Wait.forHttp(...))`** → wachten tot de API echt klaar is
-* **`TestPropertyValues`** → configureert container-instellingen in Spring
+* `withExposedPorts(80, 25)` opent de poorten voor de web UI en voor SMTP.
+* `waitingFor(Wait.forHttp(...))` wacht tot de API echt antwoordt.
+* `TestPropertyValues` geeft de host en poort van de container door aan Spring.
 
-Wil je **Mailpit** gebruiken? Zo ziet de initializer eruit:
+Met Mailpit ziet de initializer er zo uit:
 
 ```java
 public class MailpitTestContainerInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
@@ -243,17 +177,11 @@ public class MailpitTestContainerInitializer implements ApplicationContextInitia
 }
 ```
 
-Verschillen:
+De poorten zijn anders (8025 voor de web UI, 1025 voor SMTP) en het pad is `/api/v1/messages`. Let op: ook het antwoord van de API ziet er anders uit, dus het stuk van je test dat de mails uitleest moet je mee aanpassen.
 
-* Poort 8025 voor web UI (ipv 80 bij smtp4dev)
-* Poort 1025 voor SMTP (ipv 25)
-* API pad `/api/v1/messages` ipv `/api/messages`
+### Voorbeeld: een database die al gevuld is
 
-Beide werken identiek in je tests. Kies smtp4dev voor geavanceerde relay-features of bestaande projecten, Mailpit voor snelle opstart en kleine Docker footprint.
-
-### PostgreSQL met initialisatie scripts
-
-Soms wil ik geen lege database, maar schema + seed data laden:
+Soms wil ik geen lege database, maar een schema met wat data in:
 
 ```java
 public class TestDatabaseInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
@@ -275,43 +203,36 @@ public class TestDatabaseInitializer implements ApplicationContextInitializer<Co
 }
 ```
 
-De truc: **`withCopyFileToContainer`** → schema in `/docker-entrypoint-initdb.d/` plaatsen. Postgres voert dit automatisch uit bij opstart.
+De truc zit in `withCopyFileToContainer`. Alles wat je in `/docker-entrypoint-initdb.d/` zet, voert Postgres zelf uit bij het opstarten.
 
-## Gespecialiseerde containers vs GenericContainer
+## Welke container gebruik je?
 
-Je ziet dat ik zowel `PostgreSQLContainer` als `GenericContainer` heb gebruikt.
+Bestaat er een specifieke container, zoals `PostgreSQLContainer`, `MongoDBContainer` of `KafkaContainer`, gebruik die dan. Die heeft al goede standaardinstellingen. Voor al de rest is er `GenericContainer`, die met elk Docker-image werkt.
 
-Regel van thumb:
+## Wat ik onderweg geleerd heb
 
-* **Gebruik gespecialiseerde containers** als ze bestaan (`PostgreSQLContainer`, `MongoDBContainer`, `KafkaContainer`, …) → handige defaults en shortcuts
-* **Gebruik `GenericContainer`** voor alles wat geen module heeft (smtp4dev, Mailpit, custom images)
-
-Denk aan `GenericContainer` als het **Zwitsers zakmes** van Testcontainers. Alles anders bouwt hierop voort.
-
-## Tips uit de praktijk
-
-### **Containers hergebruiken over tests**
+**Maak je containers `static`.** Anders start er voor elke testmethode een nieuwe.
 
 ```java
 @Container
 static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16.3");
 ```
 
-Maak ze `static` om herstarten per methode te vermijden. Waarom dit belangrijk is:
+Het verschil zie je hier:
 
 <p align="center">
     <a href="/assets/img/static_1.svg"><img src="/assets/img/static_1.svg" alt="Zonder static: elke test start zijn eigen container (3 s), draait (0,5 s) en stopt hem (1 s). Drie tests samen: 13,5 seconden."></a>
     <a href="/assets/img/static_2.svg"><img src="/assets/img/static_2.svg" alt="Met static: de container start één keer (3 s), drie tests van 0,5 s gebruiken hem en hij stopt één keer (1 s). Samen: 5,5 seconden."></a>
 </p>
 
-### **Pin image versies**
+**Zet je versies vast.** Met `latest` kan je test morgen falen zonder dat jij iets veranderd hebt.
 
 ```java
 new PostgreSQLContainer<>("postgres:16-alpine"); // stabiel
 new PostgreSQLContainer<>("postgres:latest"); // risicovol
 ```
 
-### **Initializers delen** tussen testklassen
+**Deel je initializers** tussen je testklassen:
 
 ```java
 @SpringBootTest
@@ -322,50 +243,23 @@ Smtp4devTestContainerInitializer.class
 class MyIntegrationTest { ... }
 ```
 
-### **Maak je geen zorgen om test snelheid**
-
-Ja, Docker-containers nemen een paar seconden om te starten.
-Maar met static containers en hergebruik is de opstarttijd minimaal vergeleken met de zekerheid die je krijgt.
-Mijn test suite met PostgreSQL en smtp4dev voegt misschien 5–10 seconden toe — de moeite waard.
-
-### **Check logs bij debuggen**
+**Lees de logs** als een container raar doet:
 
 ```java
 System.out.println(postgres.getLogs());
 ```
 
-## Afronden
+**En de snelheid?** Bij mij komen er met PostgreSQL en smtp4dev misschien 5 à 10 seconden bij. Dat heb ik er graag voor over.
 
-Testcontainers heeft mijn manier van integratietesten volledig veranderd.
+## Zou ik het aanraden?
 
-Ik begon met `@Container` en `@DynamicPropertySource` voor eenvoudige gevallen.
-Wanneer ik meer controle nodig had, gebruikte ik `ApplicationContextInitializer`.
-En bij testen tegen elke Docker image bood `GenericContainer` uitkomst.
+Ja. Begin met `@Container` en `@DynamicPropertySource`. Pas als dat te weinig is, neem je een `ApplicationContextInitializer`.
 
-Het mooie: ik test altijd **tegen het echte werk**.
-Echte databases, echte SMTP-servers, echte API’s, zonder de traditionele ellende van lokaal beheer.
-
-Als je Testcontainers nog niet gebruikt, probeer het dan zeker in je volgende Spring Boot-project.
-Je toekomstige zelf (en je team) zal je dankbaar zijn.
-
-Ga nu aan de slag en containerize je tests!
+Mocks blijven handig. Maar als ik wil weten of iets echt werkt, dan test ik het tegen het echte werk.
 
 ## Bronnen
 
-**Officiële documentatie:**
-
-* [Testcontainers Official Documentation](https://www.testcontainers.org/)
-* [Testcontainers for Java](https://java.testcontainers.org/)
-* [Spring Boot Testing Documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.testing)
-
-**Docker images gebruikt:**
-
-* [PostgreSQL on Docker Hub](https://hub.docker.com/_/postgres)
-* [smtp4dev on GitHub](https://github.com/rnwood/smtp4dev)
-* [Mailpit on GitHub](https://github.com/axllent/mailpit)
-
-**Gerelateerde tools:**
-
-* [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-* [Maven Central - Testcontainers](https://mvnrepository.com/artifact/org.testcontainers)
-
+* [Testcontainers](https://www.testcontainers.org/) en [Testcontainers for Java](https://java.testcontainers.org/)
+* [Testen met Spring Boot](https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.testing)
+* [PostgreSQL op Docker Hub](https://hub.docker.com/_/postgres)
+* [smtp4dev](https://github.com/rnwood/smtp4dev) en [Mailpit](https://github.com/axllent/mailpit)

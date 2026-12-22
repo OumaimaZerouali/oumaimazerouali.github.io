@@ -8,104 +8,59 @@ aliases:
   - /2026/01/22/migration-to-java-25/
 ---
 
->"I'm ready… to break everything and figure it out later!" – SpongeBob SquarePants
+Iedereen zegt altijd dat upgraden van Spring makkelijk is, toch? Gewoon OpenRewrite draaien, een paar kleine dingen fixen en klaar.
 
-Iedereen zegt altijd dat upgraden van Spring makkelijk is, toch? Gewoon **OpenRewrite** draaien, een paar kleine dingen fixen en klaar.
+Nou, laat me vertellen over onze migratie van **Java 17/21 naar Java 25** en van **Spring Boot 3 naar 4.0.1**.
 
-Nou… laat me vertellen over onze migratie van **Java 17/21 naar Java 25** en **Spring Boot 3 naar 4.0.1**.
+Ondertussen kost het me maximaal een uur per service. Maar ik heb het al een paar keer gedaan bij de klant, en ik kom telkens dezelfde problemen tegen. Dus ik dacht: ik schrijf het op. Misschien helpt het iemand die er nog aan moet beginnen.
 
-Voor één service kost het nu maximaal één uur om alles te fixen. Niet zo erg. Maar ik heb deze migratie al een paar keer gedaan bij de klant. En ik blijf steeds dezelfde problemen tegenkomen, keer op keer.
+## Waarom we dit deden
 
-Dus ik dacht: laat ik dit opschrijven. Misschien helpt het iemand anders die deze migratie moet doen.
+Onze tech lead wilde naar Java 25, want hij wil altijd de nieuwste versie van alles. En ik was wel enthousiast om eens een migratie mee te maken.
 
+Daarnaast moesten we naar Spring Boot 4 en Spring Framework 7, de Jakarta-migratie afronden en oude code opruimen voor er nieuwe features bij kwamen. Onze applicaties hebben allemaal ongeveer hetzelfde: REST API's, eigen HTTP clients, JWT security, file uploads, overal Jackson en heel veel tests met MockMvc.
 
-## Waarom we dit überhaupt deden
+## OpenRewrite helpt, maar niet met alles
 
-Onze tech lead wilde naar **Java 25**. Zijn reden? Hij wil altijd de nieuwste versie van alles. En eerlijk, ik was wel enthousiast om eens een migratie mee te maken.
+We begonnen met [OpenRewrite](https://docs.openrewrite.org/recipes/java) en de Spring recipes. Dit deed het goed:
 
-Daarnaast moesten we:
-
-* Upgraden naar **Spring Boot 4** en **Spring Framework 7**
-* De **Jakarta-migratie** volledig afronden
-* Oude code opruimen voordat we nieuwe features toevoegen
-
-Onze applicaties bevatten allemaal:
-
-* REST APIs
-* Custom HTTP clients
-* JWT security
-* File uploads
-* Heel veel tests met MockMvc
-* Jackson voor JSON overal
-
-## OpenRewrite: helpt, maar is geen magie
-
-We begonnen met **OpenRewrite** en de officiële Spring recipes ([bron](https://docs.openrewrite.org/recipes/java)).
-
-Wat Rewrite goed deed:
-
-* `javax.*` → `jakarta.*`
-* Spring imports updaten
-* Deprecated APIs fixen
+* `javax.*` naar `jakarta.*`
+* Spring imports en deprecated API's aanpassen
 * Config classes aanpassen
-* **Try-catch syntax vereenvoudigen**
-* `.additionalMessageConverters(new MappingJackson2HttpMessageConverter())` → `.additionalMessageConverters(new JacksonJsonHttpMessageConverter())`
-* `.format(...)` → `.formatted(...)`
-* **YAML splitsen per profiel**
+* Try-catch vereenvoudigen
+* `MappingJackson2HttpMessageConverter` naar `JacksonJsonHttpMessageConverter`
+* `.format(...)` naar `.formatted(...)`
+* YAML splitsen per profiel
 
-*Maar… er kwamen ook snel problemen.*
-
-## OpenRewrite + JDK/JRE mismatch
-
-Eerste keer dat ik OpenRewrite draaide op Java 25 crashte het met:
+De eerste keer op Java 25 crashte het wel meteen:
 
 ```java
 java.lang.LinkageError: loader constraint violation: com.sun.tools.javac.parser.Tokens$Comment$CommentStyle
 ```
 
-Oorzaak: **JDK en JRE waren niet dezelfde versie**.
+De oorzaak: mijn JDK en JRE hadden niet dezelfde versie. Zet ze allebei op Java 25 en het is opgelost.
 
-**Fix:**
+## Alles compileert, en dan komen de tests
 
-* Check altijd dat JDK en JRE dezelfde versie hebben
-* Voor ons: beide op **Java 25** zetten
+Na OpenRewrite en alle compileerfouten startten we de tests. Alles faalde. Vooral MockMvc, JSON, de HTTP clients en de Jackson-config. Hieronder staat wat we tegenkwamen.
 
+## Jackson
 
-## "Alles compileert!" … dan exploderen de tests
-
-Na Rewrite en alle compileerfouten fixen, startten we de tests. En dan? Alles faalde.
-
-Problemen zaten vooral in:
-
-* MockMvc tests
-* JSON serialization
-* HTTP clients
-* Jackson config
-
-
-## Jackson: de pijn die nooit stopt
-
-Spring Boot 4 verhuist Jackson van:
-
-Oude locatie:
+Met Spring Boot 4 krijg je Jackson 3, en die zit in een andere package. Dit was het:
 
 ```java
 com.fasterxml.jackson.*
 ```
 
-Nieuwe locatie:
+En dit wordt het:
 
 ```java
 tools.jackson.*
 ```
 
-Problemen die we tegenkwamen:
+In onze tests stonden de oude en nieuwe imports door elkaar, en constanten zoals `WRITE_DATES_AS_TIMESTAMPS` stonden niet meer waar ze stonden.
 
-* Mixed imports in tests
-* Constants zoals `WRITE_DATES_AS_TIMESTAMPS` verdwenen
-* ObjectMapper conflicts, vooral in tests met meerdere primary beans
-
-Vroeger hadden we:
+Het vervelendste was de `ObjectMapper`. Vroeger hadden we dit:
 
 ```java
 @Bean
@@ -115,19 +70,14 @@ ObjectMapper objectMapper(Jackson2ObjectMapperBuilder builder) {
 }
 ```
 
-In Boot 4:
-
-* `Jackson2ObjectMapperBuilder` is **deprecated**
-* Boot maakt zijn eigen **primary** `jacksonJsonMapper`
-
-Resultaat:
+`Jackson2ObjectMapperBuilder` is nu deprecated, en Spring Boot maakt zelf al een primary `jacksonJsonMapper`. Dan heb je er twee:
 
 ```
 NoUniqueBeanDefinitionException:
 more than one 'primary' bean found: [objectMapper, jacksonJsonMapper]
 ```
 
-**Nieuwe aanpak:**
+Dit werkt wel:
 
 ```java
 @Bean
@@ -141,57 +91,49 @@ public ObjectMapper objectMapper() {
 }
 ```
 
-**Bron:** [Introducing Jackson 3 support in Spring](https://spring.io/blog/2025/10/07/introducing-jackson-3-support-in-spring)
+Meer uitleg staat in [Introducing Jackson 3 support in Spring](https://spring.io/blog/2025/10/07/introducing-jackson-3-support-in-spring).
 
-## RestTemplate & HTTP veranderingen
+## RestTemplate en HTTP
 
-### RestTemplateBuilder verplaatst
-
-Oude locatie:
+`RestTemplateBuilder` is verhuisd. Van:
 
 ```java
 org.springframework.web.client.RestTemplateBuilder
 ```
 
-Nieuwe locatie:
+Naar:
 
 ```java
 org.springframework.boot.restclient.RestTemplateBuilder
 ```
 
-> In productiecode migreer je vaak naar **RestClient**, Spring Boot 4 geeft hier voorkeur aan.
+Moet je er toch aan zitten, bekijk dan ook eens `RestClient`. Daar gaat Spring naartoe.
 
-### Response API veranderd
-
-Oude manier:
+De statuscode lees je anders uit. Oud:
 
 ```java
 response.getStatusCodeValue()
 ```
 
-Nieuwe manier:
+Nieuw:
 
 ```java
 response.getStatusCode().value()
 ```
 
-### Headers vervangen
-
-Oude Apache manier:
+De headers ook. Oud, met Apache:
 
 ```java
 Header[] headers = response.getAllHeaders();
 ```
 
-Nieuwe Spring manier:
+Nieuw, met Spring:
 
 ```java
 HttpHeaders headers = response.getHeaders();
 ```
 
-### Timeouts zijn nu builders
-
-Oude setters bestaan niet meer. Nieuw:
+En timeouts stel je nu in met een builder:
 
 ```java
 HttpComponentsClientHttpRequestFactory requestFactory =
@@ -204,21 +146,15 @@ HttpComponentsClientHttpRequestFactory requestFactory =
         .build();
 ```
 
-**Custom HttpClients** moeten nu via `.withHttpClientCustomizer(...)` worden toegevoegd.
-**Bron:** [Spring Framework 7 HTTP Client](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-request-factories)
+Heb je een eigen HttpClient, dan voeg je die toe via `.withHttpClientCustomizer(...)`. Zie de [documentatie van Spring Framework 7](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-request-factories).
 
-## Apache HttpClient 4 → 5
+## Apache HttpClient 4 naar 5
 
-Alles is veranderd:
+Hier is zowat alles veranderd. `org.apache.http.*` wordt `org.apache.hc.*`, en timeouts, SSL, connection managers en request builders mag je herschrijven. Hou de [migratiegids](https://hc.apache.org/httpcomponents-client-5.6.x/migration-guide/preparation.html) erbij.
 
-* `org.apache.http.*` → `org.apache.hc.*`
-* Timeouts, SSL, connection managers, request builders → volledige rewrite
+## Swagger en OpenAPI
 
-**Bron:** [Apache HttpClient 5 Migration](https://hc.apache.org/httpcomponents-client-5.6.x/migration-guide/preparation.html)
-
-## Swagger & OpenAPI na Jakarta
-
-Na migratie verdwijnen OpenAPI annotaties. Voeg toe:
+Na de migratie waren onze OpenAPI-annotaties weg. Deze dependency lost dat op ([bron](https://github.com/swagger-api/swagger-core)):
 
 ```xml
 <dependency>
@@ -226,11 +162,10 @@ Na migratie verdwijnen OpenAPI annotaties. Voeg toe:
     <artifactId>swagger-annotations-jakarta</artifactId>
 </dependency>
 ```
-**Bron:** [Swagger](https://github.com/swagger-api/swagger-core)
 
-## Spring Security 7 WebSocket
+## WebSockets in Spring Security 7
 
-`AbstractSecurityWebSocketMessageBrokerConfigurer` is verwijderd. Voor ons werkt deze aanpak:
+`AbstractSecurityWebSocketMessageBrokerConfigurer` bestaat niet meer. Voor ons werkte dit:
 
 ```java
 import org.springframework.context.annotation.Configuration;
@@ -263,44 +198,17 @@ public class WebSocketSecurityConfig {
 }
 ```
 
-**Bron:** [Spring Security 7 WebSocket](https://newreleases.io/project/github/spring-projects/spring-security/release/7.0.0-M1),
-[Github Thread](https://github.com/spring-projects/spring-security/pull/17328)
+Let op: dit voorbeeld laat alles toe. Het toont je de nieuwe structuur, maar vervang `permitAll()` door je eigen regels.
 
-
-## Terugkerende problemen
-
-Tijdens de migratie kwamen de meeste problemen steeds terug, vooral in tests:
-
-* Jackson namespace breekt constant
-* ObjectMapper conflicts in tests
-* HTTP client configuratie moet volledig herschreven worden
-* Response handling methoden gewijzigd
-* RestTemplate en builders hebben nieuwe imports of zijn vervangen door RestClient
-* Tests falen vaak ondanks succesvolle compilatie
-
-Daarnaast blijkt dat compiler, serialisatielaag, SSL-configuratie en auto-configuration allemaal tegelijk worden beïnvloed door de upgrade.
-
+Meer info staat in de [release notes](https://newreleases.io/project/github/spring-projects/spring-security/release/7.0.0-M1) en in [deze pull request](https://github.com/spring-projects/spring-security/pull/17328).
 
 ## Wat ik zou aanraden
 
-* Plan extra tijd voor tests
-* Verwacht Jackson-problemen en ObjectMapper-conflicten
-* Bereid je voor op herschrijven van HTTP client code
-* Run je volledige test suite vroeg en vaak
-* Gebruik OpenRewrite
+* Gebruik OpenRewrite, maar verwacht niet dat je daarna klaar bent.
+* Reken extra tijd voor je tests. Dat het compileert, zegt weinig.
+* Begin met Jackson, want daar zaten bij ons de meeste problemen.
+* Draai al je tests vroeg en vaak.
 
-Persoonlijk ben ik blij dat ik deze migratie zelf mocht doen. Ondanks de frustraties en het vele lezen van documentatie, gaf het me een veel dieper inzicht in hoe Spring Boot en Spring Framework werken en hoe ze de controle over infrastructuur en configuratie hebben.
+Het was chaos, maar ik ben blij dat ik het zelf mocht doen. Door al dat zoeken en lezen snap ik nu veel beter wat Spring Boot allemaal voor mij regelt.
 
-Wil je meer weten over Spring Boot 4 en Spring Framework 7? Check dan volgende post: [Spring Boot 4 & Spring Framework 7](https://www.baeldung.com/spring-boot-4-spring-framework-7).
-
-## Overzicht van alle bronnen
-
-| Resource | Link |
-| --- | --- |
-| OpenRewrite recipes | [https://docs.openrewrite.org/recipes/java](https://docs.openrewrite.org/recipes/java) |
-| Spring Framework 7 HTTP Client | [https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-request-factories](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-request-factories) |
-| Apache HttpClient 5 Migration | [https://hc.apache.org/httpcomponents-client-5.6.x/migration-guide/preparation.html](https://hc.apache.org/httpcomponents-client-5.6.x/migration-guide/preparation.html) |
-| Swagger (swagger-core) | [https://github.com/swagger-api/swagger-core](https://github.com/swagger-api/swagger-core) |
-| Spring Security 7 WebSocket (PR) | [https://github.com/spring-projects/spring-security/pull/17328](https://github.com/spring-projects/spring-security/pull/17328) |
-| Spring Security 7 (discussion thread) | [https://github.com/spring-projects/spring-security/pull/17328](https://github.com/spring-projects/spring-security/pull/17328) |
-| Spring Boot 4 & Spring Framework 7 (overview) | [https://www.baeldung.com/spring-boot-4-spring-framework-7](https://www.baeldung.com/spring-boot-4-spring-framework-7) |
+Wil je weten wat er nog nieuw is? Baeldung heeft een goed overzicht van [Spring Boot 4 en Spring Framework 7](https://www.baeldung.com/spring-boot-4-spring-framework-7).

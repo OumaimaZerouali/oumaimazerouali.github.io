@@ -8,186 +8,58 @@ aliases:
   - /2026/01/26/craftsmanship/
 ---
 
-Drie jaar geleden, in mijn allereerste weken als developer, zat ik in een lokaal te luisteren naar Maarten en Bjorn die spraken over software craftsmanship.
+Drie jaar geleden, in mijn allereerste weken als developer, zat ik in een lokaal te luisteren naar Maarten en Bjorn. Ze spraken over software craftsmanship. Clean Code, SOLID, TDD, katas, ethiek.
 
-Clean Code. SOLID. TDD. Feedback loops. Katas. Ethiek. Professionaliteit.
+Het klonk indrukwekkend, maar ik begreep er bijna niks van.
 
-Het klonk indrukwekkend.  
-Het klonk ook als… ruis.
+Ik kwam net van school. Ik had amper tests geschreven en was al trots als mijn code compileerde. En daar stond iemand uit te leggen dat softwareontwikkeling een ethisch beroep is en dat naming één van de moeilijkste problemen is. Ik ging naar buiten en dacht: interessant, maar ik heb geen idee wat hier net gebeurd is.
 
-Ik kwam net van school. Ik had amper tests geschreven. Ik was al trots als mijn code gewoon compileerde. En daar zat iemand uit te leggen dat softwareontwikkeling een *ethisch beroep* is en dat naming één van de moeilijkste problemen in computerwetenschap is.
+## Ik was vooral bezig met niet panikeren
 
-Ik weet nog dat ik die training verliet met de gedachte:
+We deden die dag ook strikte mob programming. Voor het eerst in mijn leven moest ik programmeren voor een groep ervaren developers, met alle aandacht op mij. Mijn handen trilden en mijn hoofd blokkeerde.
 
-> "Dit is interessant… maar ik heb eerlijk gezegd geen idee wat hier net gebeurd is."
+*Wat als ze zien dat ik niet goed genoeg ben? Wat als ze me ontslaan?*
 
-Veel ging volledig over mijn hoofd.
-
-En als ik helemaal eerlijk ben: een deel van die training ging niet alleen over mijn hoofd heen, het overweldigde me compleet.
-
-We deden strikte mob programming.
-
-Voor het eerst in mijn leven moest ik programmeren voor een groep ervaren developers, met alle aandacht op mij gericht. Mijn handen trilden, mijn hoofd blokkeerde, en ik was niet langer bezig met design of clean code.
-
-Ik dacht:
-
-*Wat als ze zien dat ik niet goed genoeg ben?*  
-*Wat als ze me ontslaan?*  
-*Wat als ik een fout maak en iedereen me beoordeelt?*
-
-Op dat moment was ik geen craftsmanship aan het leren.
-
-Ik probeerde gewoon niet in paniek te raken.
-
-Ik was zo gefocust op mezelf niet belachelijk te maken dat ik de echte lessen niet kon opnemen. De concepten vlogen voorbij terwijl ik mijn eigen angst probeerde te managen. Achteraf besef ik hoe herkenbaar dit is voor junior developers. Die angst om “ontmaskerd” te worden kan leren volledig blokkeren.
-
+Ik was zo hard bezig met mezelf niet belachelijk te maken dat er van de les zelf niks meer binnenkwam. Ik denk dat veel juniors dat herkennen.
 
 ## Drie jaar later
 
-Vorige week volgde ik (bijna) dezelfde training opnieuw. Dezelfde trainer. Dezelfde thema’s. Op sommige plaatsen zelfs dezelfde slides.
+Vorige week volgde ik bijna dezelfde training opnieuw. Dezelfde trainer, dezelfde thema's, soms zelfs dezelfde slides.
 
-Maar deze keer gebeurde er iets totaal anders.
+Alleen zat ik nu de hele tijd te denken: ah, dus dát bedoelden ze toen.
 
-In plaats van verwarring dacht ik voortdurend:
+De training was nauwelijks veranderd. Ik wel. Mob programming schrikt me niet meer af. Ik zeg wat ik denk, ook als het fout kan zijn. Ik stelde vragen en ging in discussie. Drie jaar geleden had ik dat nooit gedurfd.
 
-> "Ah… dus dát bedoelden ze toen."
+## Wat ik er deze keer uithaalde
 
-En opnieuw:
+**Eerst het probleem snappen.** We deden de Bowling Kata, en ik zat vast op een spare. Ik wist gewoon niet wat dat was. Dus zocht ik de regels op en probeerde ik een online bowlingsimulator, en pas daarna ging het vooruit. Op het werk doen we dat vaak omgekeerd: er komt een ticket binnen, we lezen het snel en we beginnen te typen.
 
-> "Wacht, dit verklaart de helft van de problemen waar ik in mijn projecten tegenaan liep."
+**Test de randen.** Het happy path testen is niet genoeg. Wat gebeurt er bij nul, bij het maximum, bij input die je niet verwacht?
 
-De training was nauwelijks veranderd. Ik wel.
+**SOLID voelen in plaats van kennen.** Ik wist waar de S voor staat. Maar je begrijpt het pas echt als je een klasse moet testen die vijf dingen tegelijk doet.
 
-Mob of pair programming schrikt me niet meer af, integendeel, ik zie het nu als gewoon een extra samenwerkingstool. Ik durf mijn ideeën te delen, zelfs als ze fout kunnen zijn. En ik ben niet meer bang om fout te zijn, omdat ik geleerd heb dat we allemaal constant aan het leren zijn, zelfs de senior developers waar ik drie jaar geleden zo tegenop keek.
-
-Die angst van mijn eerste training? Weg.
-
-Wat ervoor in de plaats kwam, was nieuwsgierigheid. In plaats van bezig te zijn met oordeel, was ik oprecht geïnteresseerd in de problemen die we oplosten. Ik stelde vragen. Ik daagde ideeën uit. Ik droeg bij. Voor mij was het verschil dag en nacht.
-
-
-## Concrete lessen uit de Craftsmanship training
-
-Maartens training herinnerde me eraan hoeveel er te oefenen valt, zelfs in eenvoudige oefeningen. Deze katas zijn geen gewone codepuzzels, het zijn veilige omgevingen om principes uit te proberen die je niet voor het eerst in productiecode wilt testen.
-
-### De Bowling Kata: Wanneer verwarring leidt tot leren
-
-Neem bijvoorbeeld de Bowling Kata. Ik had moeite met het implementeren van een spare. Het klonk verwarrend. Wat *is* een spare eigenlijk? Hoe werkt de puntentelling precies?
-
-Maar ik schreef wel mijn eerste test… dan mijn tweede. Ik zocht de regels op, probeerde een online bowlingsimulator, experimenteerde met verschillende aanpakken.
-
-Wat ik leerde: zelfs wanneer we iets niet volledig begrijpen, is het cruciaal om eerst na te denken voor we implementeren. Om het probleemdomein echt te begrijpen voordat we naar een oplossing springen.
-
-In het echte leven haasten we ons vaak om te implementeren zonder het probleem volledig te doorgronden. Er komt een ticket binnen, we lezen snel de requirements, en we beginnen te coderen. Deze kata herinnerde me eraan waarom dat gevaarlijk is. De tijd die je investeert in het begrijpen van het probleem bespaart uiteindelijk veel meer tijd dan hij kost.
-
-### Andere belangrijke inzichten
-
-* **Grenzen testen:** We besteedden veel aandacht aan edge cases. Het is niet genoeg om enkel het happy path te testen. Wat gebeurt er bij nul? Wat gebeurt er bij de maximale waarde? Wat gebeurt er bij onverwachte input? Denk altijd aan de grenzen, niet alleen aan het midden.
-
-* **SOLID-opfrissing:** Ik dacht dat ik SOLID kende. Maar deze principes concreet toegepast zien worden in echte code tijdens de katas, deed ze opnieuw landen. Het is één ding om te weten dat de “S” staat voor Single Responsibility. Het is iets anders om een klasse te zien die het principe schendt en de pijn te voelen wanneer je ze probeert te testen.
-
-* **Pull Requests vs. Boy Scout Rule:** Deze discussie was bijzonder interessant. Maarten zegt dat PR’s/MR’s altijd één ding moeten doen: één feature, één bugfix, één duidelijke wijziging. Maar de Boy Scout Rule zegt: laat de code properder achter dan je ze vond. Wat doe je dan wanneer je tijdens een feature-implementatie code tegenkomt die dringend refactoring nodig heeft? Doe je dat in dezelfde PR, of maak je een aparte?
-
-Er is geen perfect antwoord. Context is alles. Soms is de refactoring essentieel voor je wijziging. Soms is het een afleiding. Maar de discussie op zich is waardevol: ze dwingt je na te denken over trade-offs, over de belasting van code reviews, over git-historiek, over hoe veranderingen gecommuniceerd worden binnen je team.
-
+**Pull requests tegenover de Boy Scout Rule.** Dit vond ik de leukste discussie. Maarten zegt dat een PR één ding moet doen. De Boy Scout Rule zegt dat je code properder achterlaat dan je ze vond. Wat doe je dan als je tijdens een feature iets lelijks tegenkomt? In dezelfde PR of apart? Er is geen perfect antwoord, maar het is wel goed om er met je team over te praten.
 
 ## Waarom het de eerste keer niet werkte
 
-Als junior developer heb je simpelweg nog niet de mentale kapstokken.
+Als je net begint, heb je nog niks om die ideeën aan vast te hangen. Iemand zegt "test gedrag, niet implementatie", en jij knikt en schrijft het op. Maar je bent het probleem erachter zelf nog nooit tegengekomen.
 
-Je hebt nog niet:
+Je bent bezig met je ticket, met de build die groen moet blijven en met bewijzen dat je iets kunt. Dat is ook normaal.
 
-* Een 10 jaar oude codebase gerefactord waar elke wijziging voelt als een bom ontmantelen.
-* Gevochten met flaky tests die lokaal slagen maar falen in CI en uren van je tijd verspillen.
-* Gevreesd om één lijn code aan te passen omdat je diep vanbinnen weet dat *alles kan breken*.
-* Gezien hoe één slechte designbeslissing, misschien zelfs door jezelf genomen, een volledig systeem langzaam vergiftigt over maanden of jaren.
+Ondertussen ben ik dit allemaal wel eens tegengekomen:
 
-Dus wanneer iemand zegt:
+* Tests waarin zoveel gemockt was dat ze slaagden terwijl de feature kapot was.
+* Code waar niemand aan durfde te komen, want de developer was weg en er waren geen tests of documentatie.
+* Klassen met vijf verantwoordelijkheden.
+* Methodes met namen als `processData()` en `handleStuff()`.
+* Snelle fixes die "tijdelijk" waren en jaren later nog in productie stonden.
 
-* "Test gedrag, niet implementatie."
-* "Goede naming is belangrijker dan slimme code."
-* "Exceptions maken deel uit van je domein."
-* "Craftsmanship draait om verantwoordelijkheid."
+Als Maarten nu over feedback loops of Single Responsibility begint, dan denk ik meteen aan een project waar het misging. Dat maakt het verschil.
 
-…dan heeft je brein nergens om die ideeën aan vast te hangen.
+## Dezelfde les, op het juiste moment
 
-Ze blijven abstract. De woorden klinken wijs, misschien zelfs inspirerend, maar ze blijven niet hangen. Je knikt, je neemt misschien wat notities, maar er is geen echte begrip. Hoe zou dat ook kunnen? Je hebt de pijn nog niet gevoeld die deze principes proberen te voorkomen.
+Toch was die eerste keer niet voor niks. Er is iets blijven hangen, ook al wist ik dat toen niet. Ik kijk anders naar code, ik zie tests niet meer als een last, en ik besef dat iemand anders later verder moet met wat ik vandaag schrijf.
 
-Op dat moment geef je vooral om:
+Dit was nog maar deel 1. Deel 2 komt eraan, en ik kijk ernaar uit.
 
-* Het werkend krijgen gewoon die groene checkmark halen
-* Je ticket afronden zodat je verder kan
-* De build niet breken en een bericht krijgen van het team
-* Bewijzen dat je iets kan opleveren, wat dan ook
-
-En dat is perfect normaal. Je moet leren stappen voor je kan lopen. Je moet fouten maken voor je eruit kan leren.
-
-
-## Waarom het nu plots wel logisch was
-
-Drie jaar later heb ik littekens.
-
-Ik heb gezien:
-
-* Tests die het verkeerde testten zoveel gemockt dat de test slaagde terwijl de feature kapot was.
-* Code waar niemand aan durfde te komen omdat de originele developer weg was en er geen tests of documentatie waren, enkel cryptische variabelen en mysterieuze businesslogica.
-* Klassen met vijf verantwoordelijkheden die onmogelijk geïsoleerd te testen waren en pijnlijk om aan te passen.
-* Methodes die comments nodig hadden omdat de namen betekenisloos waren: `processData()`, `handleStuff()`, `doTheThing()` zonder enige indicatie van wat ze echt deden.
-* "Snelle fixes" die tijdelijk moesten zijn maar jaren in productie bleven omdat niemand de refactoring wou aanpakken.
-
-Dus wanneer Maarten nu spreekt over:
-
-* **Feedback loops:** Snel bevestiging krijgen dat je code werkt via tests, kleine iteraties, snelle deployments.
-* **Grenzen rond infrastructuur:** Je businesslogica scheiden van databases, API’s en frameworks zodat je kan testen zonder de hele wereld op te starten.
-* **Single Responsibility:** Elke klasse, elke methode doet één ding goed zodat je bij verandering precies weet waar je moet zijn.
-* **Craftsmanship als mindset, niet als checklist:** Dit gaat niet over blind regels volgen. Het gaat over zorg dragen. Trots zijn op je werk. Dingen beter achterlaten dan je ze vond.
-
-…dan hoor ik geen theorie meer.
-
-Ik hoor verklaringen voor mijn eigen fouten uit het verleden. Oplossingen voor problemen waar ik persoonlijk mee geworsteld heb. Oorlogsverhalen die resoneren omdat ik gelijkaardige veldslagen heb meegemaakt.
-
-Dat moment waarop een concept plots aansluit bij je eigen ervaring is magisch.
-
-Dan begint echt leren. Niet wanneer je een definitie kan opdreunen, maar wanneer je *voelt* waarom het ertoe doet.
-
-
-## Waarom ik dankbaar ben dat ik deze training twee keer kreeg
-
-Achteraf ben ik eigenlijk heel dankbaar dat ik deze training twee keer heb gevolgd.
-
-Ook al begreep ik de eerste keer niet veel, de ideeën bleven ergens op de achtergrond aanwezig. Als zaadjes in de grond, wachtend op de juiste omstandigheden om te groeien.
-
-Ze beïnvloedden:
-
-* Hoe ik naar code kijk ik zie code smells sneller
-* Hoe ik testen zie niet als een last, maar als een designtool
-* Hoe serieus ik mijn verantwoordelijkheid als engineer neem de code die ik vandaag schrijf is morgen iemands legacy
-
-Deze tweede keer leerde de training me niet alleen nieuwe dingen.
-
-Ze hielp me mijn eerste jaren als developer herinterpreteren. Plots vielen al die frustrerende ervaringen op hun plaats. Het waren geen willekeurige problemen, maar voorspelbare gevolgen van het negeren van bepaalde principes.
-
-De rommelige codebase? Gebrek aan Single Responsibility en duidelijke grenzen.
-
-De flaky tests? Implementatie testen in plaats van gedrag.
-
-De angst om code aan te passen? Geen safety net van tests en slechte naming waardoor intentie onduidelijk was.
-
-Alles viel samen. En dat is waarschijnlijk de echte waarde van craftsmanship-educatie: niet regels geven om blind te volgen, maar langzaam je manier van denken vormen. Een mentaal model opbouwen dat je helpt betere beslissingen te nemen, zelfs in nieuwe situaties die je nog nooit eerder bent tegengekomen.
-
-
-## Wat nu
-
-Dit was nog maar deel 1 van de training. Deel 2 komt eraan, en eerlijk? Ik kijk ernaar uit.
-
-Als deel 1 al zoveel inzichten en “aha!”-momenten gaf waarbij ervaringen uit het verleden plots logisch werden, ben ik benieuwd wat deel 2 zal brengen. Welke patronen zal ik nog herkennen? Welke fouten zal ik beter begrijpen?
-
-Het mooie aan deze reis is dat er altijd meer te leren valt. Altijd een nieuwe laag om te ontdekken. Altijd een manier om te verbeteren.
-
-Drie jaar geleden verliet ik die trainingsruimte verward en overweldigd.
-
-Vandaag verlaat ik ze energiek en klaar om dieper te graven.
-
-
-## Dankjewel
-
-Dankjewel, Maarten, voor de training en om me aan te moedigen ze opnieuw te volgen. Je had gelijk: timing is alles, en soms is de beste les gewoon dezelfde les op het juiste moment.
+Dankjewel, Maarten, voor de training en om me aan te moedigen ze opnieuw te volgen. Je had gelijk: timing is alles.

@@ -1,5 +1,5 @@
 ---
-title: "Exceptions: De Noodrem, niet de stuurwiel"
+title: "Exceptions zijn een noodrem, geen stuur"
 date: 2025-08-05 08:00:00 +0100
 link: /nl/2025/08/05/exceptions-should-be-exceptional/
 topics: [Java]
@@ -7,51 +7,33 @@ image_path: "/assets/img/exceptions.png"
 aliases:
   - /2025/08/05/exceptions-should-be-exceptional/
 ---
-Als developers wordt ons verteld dat we fouten moeten afhandelen.  
-Maar hoe we dat doen beïnvloedt echt hoe onze code werkt.  
 
-Een veelgemaakte fout, vooral in Java, is het gebruik van exceptions om normale, verwachte dingen te beheren.  
-Het is alsof je elke keer de noodrem van je auto gebruikt bij een rood licht.  
-Het werkt een beetje… totdat het dat niet doet.  
+Een exception gooien is makkelijk. Je zit vast in je logica, je gooit iets en je bent ervan af. Ik heb het ook gedaan.
 
-Uiteindelijk vertraagt je code, wordt het een rommeltje, en ontwijken mensen het alsof het vervloekt is.
+Maar als je exceptions gebruikt voor dingen die je gewoon kon verwachten, is dat alsof je bij elk rood licht aan de noodrem trekt. Je staat stil, dat wel. Alleen wil niemand nog met je meerijden.
 
-En ja, ik heb het ook gedaan.  
-Een exception gooien is makkelijk.  
-Het voelt als een nette uitweg wanneer logica te ingewikkeld wordt.  
-Maar hier is het punt: exceptions zijn bedoeld voor **onverwachte problemen**, niet voor de dagelijkse flow.
+Martin Fowler zegt het in [zijn artikel over validatie](https://martinfowler.com/articles/replaceThrowWithNotification.html) zo: als je verwacht dat iets kan mislukken, gebruik er dan geen exception voor.
 
-Martin Fowler zei het het beste:  
-> **Exceptions moeten uitzonderlijk zijn.**
+## Wat is wel een exception?
 
-Laten we dat even uit elkaar halen.
+Denk aan een brandalarm. Dat mag alleen afgaan als er echt iets mis is. Ik stel mezelf twee vragen:
 
-## Wat telt *echt* als “uitzonderlijk”?
+- Hoort dit bij de normale businesslogica? Dan gooi ik niks.
+- Kan de methode door deze fout onmogelijk haar werk doen? Dan is het een exception.
 
-Denk aan een exception als een brandalarm.  
-Het mag alleen afgaan wanneer er echt iets mis is.  
-Iets waar de code niet op had kunnen plannen.
+Dit is **wel** uitzonderlijk:
 
-Een snelle check:  
-- Is dit een *normaal* onderdeel van de businesslogica? → Niet gooien.  
-- Is dit een *vreemde* fout waardoor de methode onmogelijk afgemaakt kan worden? → Tijd voor een exception.
+- De database ligt eruit.
+- Het configuratiebestand ontbreekt of is niet leesbaar.
+- Een API geeft ineens een 500 terug.
 
-### Voorbeelden
-**Echt Uitzonderlijk**  
-- De database ligt eruit.  
-- Configuratiebestand ontbreekt of is niet leesbaar.  
-- API geeft ineens een 500 terug.
+Dit is **niet** uitzonderlijk:
 
-**Niet Uitzonderlijk**  
-- Geen gebruiker gevonden bij een zoekopdracht.  
-- Ongeldig e-mailadres.  
-- Lijst is leeg.
+- Er is geen gebruiker gevonden bij een zoekopdracht.
+- Iemand vult een ongeldig e-mailadres in.
+- De lijst is leeg.
 
-Als het iets is dat je *zou verwachten*, handel het gewoon af met normale logica.
-
-## Wanneer een exception wél zinnig is
-
-Hier is een goed voorbeeld van wanneer een exception logisch is.
+Een voorbeeld waar een exception klopt:
 
 ```java
 public static double wortel(double getal) {
@@ -60,20 +42,13 @@ public static double wortel(double getal) {
     }
     return Math.sqrt(getal);
 }
-````
+```
 
-Deze methode moet wortels berekenen. Als je er een negatief getal in stopt, kan hij dat letterlijk niet doen.
-Dus ja, een exception is terecht. Dit is niet zomaar “foute input”, het breekt de regels van wat de methode überhaupt kan doen.
+Deze methode moet een wortel berekenen, en met een negatief getal kan ze dat niet. Ze kan ook niks zinnigs teruggeven. Dan gooi je dus.
 
-## Wat te doen wanneer fouten *niet* uitzonderlijk zijn
+## Validatie is geen noodgeval
 
-Laten we het hebben over validatie.
-
-Stel, een gebruiker registreert zich met een slecht e-mailadres *en* een zwak wachtwoord.
-Wil je voor elk probleem een exception gooien en stoppen na het eerste?
-Of wil je alle problemen tegelijk tonen?
-
-### De verkeerde manier
+Stel, iemand registreert zich met een fout e-mailadres én een te kort wachtwoord. Vaak zie je dan dit:
 
 ```java
 if (!email.contains("@")) {
@@ -84,12 +59,9 @@ if (password.length() < 8) {
 }
 ```
 
-Dit stopt na de eerste fout, dus de gebruiker moet één probleem tegelijk oplossen.
-Super irritant.
+Dit stopt bij de eerste fout. De gebruiker past zijn e-mailadres aan, klikt opnieuw, en krijgt dan pas te horen dat zijn wachtwoord te kort is. Super irritant.
 
-### Een betere manier: Notification Pattern
-
-Verzamel alle problemen tegelijk:
+Beter is het Notification Pattern, dat ook in het artikel van Fowler staat. Je verzamelt eerst alle fouten en geeft ze dan samen terug:
 
 ```java
 public class Notificatie {
@@ -114,15 +86,11 @@ public Notificatie valideer(Gebruiker gebruiker) {
 }
 ```
 
-Nu krijgt de gebruiker *alle* feedback tegelijk.
-De backend blijft rustig.
-Geen noodrem nodig.
+De gebruiker ziet alles in één keer, en er is geen enkele exception gegooid.
 
-## Custom exceptions: wanneer ze wél handig zijn
+## Eigen exceptions
 
-Custom exceptions zijn prima wanneer ze iets *specifieks* betekenen, vooral in businesslogica.
-
-Voorbeeld: een bankapplicatie.
+Een eigen exception is handig als ze iets specifieks betekent in je domein. Bij een bank bijvoorbeeld:
 
 ```java
 public class OnvoldoendeSaldoException extends RuntimeException {
@@ -132,7 +100,7 @@ public class OnvoldoendeSaldoException extends RuntimeException {
 }
 ```
 
-Dit maakt meteen duidelijk wat er misging, en je kunt dit anders afhandelen dan bijvoorbeeld een netwerkfout.
+De naam zegt meteen wat er misging. En je kunt ze anders afhandelen dan een netwerkfout:
 
 ```java
 try {
@@ -144,30 +112,16 @@ try {
 }
 ```
 
-Doel: fouten *begrijpelijk* en *handelbaar* maken.
+## Wat het je kost
 
-## De verborgen kosten van misbruik van exceptions
+**Performance.** Bij elke exception legt de JVM standaard de volledige stacktrace vast. Eén keer merk je dat niet, in een drukke loop wel.
 
-**1. Performance**
-Exceptions gooien is niet gratis.
-De JVM legt de volledige stacktrace vast, en dat kost tijd.
-Als je dit in een strakke loop of in een drukke app doet, vraag je om problemen.
+**Leesbaarheid.** Als je `try-catch` gebruikt voor dingen die geen fout zijn, moet je collega bij elk blok nadenken: is dit nu echt een probleem of niet?
 
-**2. Leesbaarheid**
-`try-catch` blokken zijn luid.
-Gebruik je ze voor dingen die geen fout zijn, dan wordt je code moeilijker te lezen.
-Toekomstig jij, of een collega, moet stoppen en denken: “Is dit *echt* een fout?”
+**Je API.** Gooi je een exception voor foute input en vang je ze nergens op, dan krijgt de gebruiker een `500`. Maar je server heeft niks verkeerd gedaan. Stuur een `400 Bad Request` met een duidelijke uitleg over wat er mis is.
 
-**3. Slechte API’s**
-Gooi je een exception voor foute input in de backend, dan stuurt hij misschien gewoon een generieke `500`.
-Maar dat is geen serverfout, het is een gebruikersfout.
-Stuur liever een `400 Bad Request` met een nette JSON die uitlegt wat er mis is.
+## Dus
 
-## Het grote geheel: wees duidelijk, niet “slim”
+Verwacht je het? Dan is het een `if`. Verwacht je het niet en kun je niet verder? Dan is het een exception.
 
-Exceptions gooien voor normale dingen voelt eerst slim.
-Maar slimme code veroudert slecht.
-
-Schone code is duidelijke code.
-Het gebruikt exceptions niet als fancy `if` statements.
-Het gebruikt ze alleen wanneer iets echt stuk gaat.
+Hou die noodrem voor als je hem echt nodig hebt.

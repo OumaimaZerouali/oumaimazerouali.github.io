@@ -8,70 +8,29 @@ aliases:
   - /2026/01/23/jcast-merch/
 ---
 
-> "I’m ready, I’m ready… to make something awesome!" – SpongeBob SquarePants
-
 Toen we met [JCast](https://jcast.dev) begonnen, was het doel simpel: een podcast opnemen, over tech praten en zien waar het zou eindigen.
 
-Onderweg werd het… serieuzer.
+Onderweg werd het serieuzer. We kochten beter materiaal, we bleven opnemen en het enthousiasme bleef. Het voelde niet meer als een zijprojectje, maar als een echte podcast.
 
-We hebben onze apparatuur geüpgraded.  
-We bleven consequent opnemen.  
-Het enthousiasme was er nog steeds, aflevering na aflevering.
+En toen dacht ik op een willekeurige dag: deze podcast heeft merch nodig.
 
-Op een bepaald moment voelde het minder als “een leuk zijproject” en meer als… een echte podcast.
-
-En toen had ik, op een compleet willekeurige dag, een gedachte:
-
-*Deze podcast heeft merch nodig.*
-
-Niet voor luisteraars. Niet voor advertenties. Gewoon voor ons.  
-Voor Viktor, Maarten en mijzelf. Iets simpels. Iets leuks. Een klein symbool dat zei: “Ja, dit is nu echt.”
-
+Niet voor luisteraars en niet als reclame. Gewoon voor ons, voor Viktor, Maarten en mezelf. Iets simpels dat zei: ja, dit is nu echt.
 
 ## Van Java naar Pinterest
 
-Er was alleen één klein probleem.
+Er was één klein probleem. Ik had nog nooit in mijn leven iets ontworpen, en al helemaal geen merch.
 
-Ik had nog nooit in mijn leven iets ontworpen. En al helemaal geen merch.  
-Dus deed ik wat elke verantwoordelijke developer doet als hij onbekend terrein betreedt:
+Dus opende ik Pinterest. Ik scrolde door eindeloos veel T-shirts, logo's en quotes. Daarna opende ik Canva en begon ik te spelen met fonts.
 
-Ik opende Pinterest.
+Niets werkte. Het was te generiek, te druk, te cringe of gewoon niet JCast. Ik had iets in mijn hoofd, maar ik kreeg het niet op het scherm.
 
-Ik scrolde door eindeloze T-shirtontwerpen.  
-Podcastlogo’s. Minimalistische typografie. Quotes. Layouts.
+Dan maar Figma.
 
-Daarna opende ik Canva en begon te spelen met fonts en kleine designexperimenten.
+## Een T-shirt is ook gewoon een poster
 
-En… niets werkte.
+Wat hielp, was niet meer aan een T-shirt denken. Ik maakte A4'tjes, alsof ik posters aan het ontwerpen was. Logo erop, spelen met witruimte, andere fonts proberen.
 
-Alles zag er óf:
-
-* Te generiek
-* Te druk
-* Te cringe
-* Of gewoon niet “JCast” uit
-
-Ik had iets in mijn hoofd, maar ik kreeg het niet vertaald naar het scherm.  
-Dus deed ik de enige logische volgende stap.
-
-Ik opende Figma.
-
-
-## Een T-shirt ontwerpen alsof het een poster was
-
-In plaats van te denken in stof, begon ik te denken in iets dat ik *wel* kende: layout.  
-Ik maakte A4-ontwerpen.  
-Alsof ik posters ontwierp, geen T-shirts.
-
-Ik plaatste het logo.  
-Speelde met witruimte.  
-Probeerde verschillende fontcombinaties.
-
-Langzaam begon er iets vorm te krijgen.
-
-En het verrassende?
-
-Ik vond het geweldig.
+Langzaam begon het ergens op te lijken. En ik vond het geweldig.
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 2fr)); gap: 2rem; margin: 2rem 0; padding: 2rem; background: #eae6df; border-radius: 8px;">
   <div>
@@ -88,19 +47,7 @@ Ik vond het geweldig.
   </div>
 </div>
 
-Dit leek totaal niet op programmeren.
-
-Geen compiler errors.  
-Geen stack traces.  
-Geen tests die faalden door een ontbrekende puntkomma.
-
-Gewoon puur experimenteren.
-
-Iets een beetje naar links schuiven.  
-Een fontgewicht aanpassen.  
-De helft verwijderen en opnieuw beginnen.
-
-Het was rustig. Creatief. Bijna therapeutisch.
+Het leek totaal niet op programmeren. Geen compiler errors, geen stack traces, geen tests die falen. Gewoon iets een beetje naar links schuiven, de helft verwijderen en opnieuw beginnen. Bijna therapeutisch.
 
 ## De eerste print
 
@@ -115,67 +62,33 @@ Uiteindelijk had ik iets waar ik echt blij mee was.
   </div>
 </div>
 
-Dus ik liet er eentje drukken.
+Dus liet ik er eentje drukken. Eén.
 
-Gewoon *één*.
+Ik nam hem mee naar de jongens en ze vonden hem leuk. Maar toen hoorden andere collega's ervan.
 
-Ik nam hem mee naar de jongens en liet hem zien. Ze vonden het leuk.
+"Wacht, jij hebt JCast-T-shirts gemaakt?"
 
-En toen gebeurde er iets onverwachts. Andere collega’s hoorden ervan.
+"Kan ik er ook eentje krijgen?"
 
-“Wacht… jij hebt JCast-T-shirts gemaakt?”  
-“Kan ik er ook eentje krijgen?”  
-“Heb je hem ook in een andere kleur?”
+"Heb je hem ook in een andere kleur?"
 
-Plots werd dit ding, dat alleen voor de drie hosts bedoeld was…  
-iets wat andere mensen ook wilden.
+We maakten er dus meer, in andere kleuren en andere maten. En mensen begonnen ze ook echt te dragen.
 
-We maakten er meer.  
-Andere kleuren.  
-Andere maten.
+## Iemand droeg mijn T-shirt
 
-En mensen begonnen ze daadwerkelijk te dragen.
+Wat me het meest is bijgebleven: iemand zien rondlopen die niks met de podcast te maken heeft, met een T-shirt aan dat ik heb ontworpen. Niet omdat het moest, maar omdat die persoon het mooi vond.
 
-## Het onverwachte trotsmoment
+Als developer maak je vaak dingen die niemand ziet. API's, services, iets op de achtergrond. Dit kun je gewoon aandoen. Dat voelde heel speciaal.
 
-Het moment dat me het meest is bijgebleven, is dit:
+Ik heb er ook iets van geleerd. Het is verfrissend om nog eens ergens slecht in te zijn. En ontwerpen is eigenlijk ook problemen oplossen. De print, de kleuren en de layout beperken je, en net dat helpt.
 
-Iemand zien, die geen deel uitmaakt van de podcast, die een T-shirt draagt met een ontwerp dat *ik* heb gemaakt.
-
-Niet omdat het moest.  
-Niet omdat het merch was.
-
-Maar gewoon… omdat ze het mooi vonden.
-
-Als developers bouwen we vaak dingen die onzichtbaar zijn.  
-API’s. Services. Achtergrondsystemen.
-
-Deze keer had ik iets gemaakt dat je letterlijk kunt dragen.
-
-En dat voelde ongelooflijk speciaal.
-
-Dat kleine moment deed me ook even stilstaan bij wat dit project me eigenlijk had geleerd.
-
-Creativiteit, zo bleek, is gewoon een andere vorm van probleemoplossen.  
-Weer ergens slecht in zijn is verfrissend.  
-Beperkingen — print, kleuren, layout — helpen design, net zoals beperkingen architectuur helpen.
-
-En soms beginnen de meest belonende projecten met een willekeurig idee op een willekeurige dag.
-
-[JCast](https://jcast.dev) begon als een podcast.  
-Onderweg werd het een kleine community.
-
-En blijkbaar… ook een kledingmerk.
+JCast begon als een podcast. Onderweg werd het een kleine community, en blijkbaar ook een kledingmerk.
 
 <figure style="margin: 3rem 0; text-align: center;">
   <img src="/assets/img/overview_figma_file.png" alt="Screenshot van mijn Figma werkbestand met verschillende T-shirt ontwerp varianten" style="max-width: 100%; height: auto; border-radius: 8px;">
   <figcaption style="margin-top: 0.75rem; font-size: 0.9rem; color: #666;">
-    Een screenshot van mijn Figma-bord aan het einde van het proces — vol ideeën, varianten en half afgemaakte pogingen.
+    Een screenshot van mijn Figma-bord aan het einde van het proces, vol ideeën, varianten en half afgemaakte pogingen.
   </figcaption>
 </figure>
 
----
-
-*Benieuwd naar de podcast achter deze T-shirts?*  
-
-Neem gerust een kijkje op [jcast.dev](https://jcast.dev) en ontdek [JCast](https://jcast.dev).
+Benieuwd naar de podcast achter de T-shirts? Je vindt hem op [jcast.dev](https://jcast.dev).

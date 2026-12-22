@@ -14,11 +14,11 @@ Een reden om te verhuizen had ik al. Mijn oude site draaide op Jekyll, en sommig
 
 Maar voor ik iets verhuisde, ging er vooral veel weg. Het portfolio, de Engelse versies, de gallery, de about-pagina, dark mode. Het voelde toen al te veel, dus ik dacht: ik ga terug naar de kern, een blog met posts en een feed. Dat bleek meteen de beste beslissing, want minder pagina's betekenen minder templates, minder tests en minder dingen die stuk kunnen.
 
-Schrappen was nog het makkelijke deel. Het moeilijkste aan deze verhuis was niet de verhuis. Het was de zoektocht naar een website die toont wie ik ben.
+Schrappen was nog het makkelijke deel. Het moeilijkste was een website maken die toont wie ik ben.
 
 Ik wist vooral wat ik niet wilde. Geen paars, blauw of groen. Geen cliché tech blog, niet te serieus, maar ook niet te creatief. Wel iets deftigs, met kleuren die wat specialer zijn, maar niet té. Er zijn heel wat ontwerpen de revue gepasseerd voor er eentje bleef hangen: een soort magazine met een coververhaal. Creatief, maar met genoeg structuur, en dat heb je nodig voor een blog.
 
-Ook daarna bleef ik schuiven. De letters waren te groot, je moest te lang scrollen voor je bij de posts was, en op een bepaald moment voelde het niet meer als een voorpagina. Het zit in kleine dingen.
+Ook daarna bleef ik schuiven. De letters waren te groot, je moest te lang scrollen voor je bij de posts was, en op een bepaald moment voelde het niet meer als een voorpagina.
 
 Voor de stijl keek ik naar JCast. Ik had die site gedesignd en samen met Maarten gecodeerd, en dat is een voordeel: ik hoefde niet te leren hoe het moest, ik kon gewoon kopiëren wat werkte. De kunst was om er familie van te zijn zonder een kopie te worden.
 
@@ -68,7 +68,7 @@ Dat vind ik het coole eraan. Je leest de regel, je vindt de test, en als iemand 
 
 Een site die er goed uitziet, is nog niet klaar. Toegankelijkheid vroeg meer werk dan de eerste versie deed vermoeden. Sommige kleuren hadden te weinig contrast, de cookiebanner kon de focus bedekken, in hoogcontrastmodus zag je niet meer welke filter gekozen was, en codeblokken kon je niet scrollen met je toetsenbord. Nu controleert de build dat bij elke wijziging mee, tegen WCAG 2.2 AA.
 
-Met SEO had ik iets gelijkaardigs. Lighthouse gaf 100, dus alles goed, toch? Niet helemaal. Alle pagina's hadden exact dezelfde beschrijving, waardoor elke gedeelde link hetzelfde vertelde. Een mooie score zegt niet alles.
+Met SEO had ik iets gelijkaardigs. Lighthouse gaf 100, dus alles goed, toch? Niet helemaal. Alle pagina's hadden exact dezelfde beschrijving, waardoor elke gedeelde link hetzelfde vertelde.
 
 En dan waren er nog de klassiekers: een doorverwijzing in mijn DNS die verstopt zat achter "Show more", en een eerste deploy die faalde omdat Maven niet gedownload raakte.
 
